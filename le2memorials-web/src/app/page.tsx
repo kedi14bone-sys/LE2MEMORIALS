@@ -524,8 +524,13 @@ export default function WelcomePage() {
         <div>
           © {new Date().getFullYear()} LE2 Memorials (Pty) Ltd. Phone: 062 733 6016 | Email: info@le2memorials.co.za
         </div>
-        <div>
-          Website Designed & Developed by <a href="mailto:dundidit.ent@gmail.com" style={{ color: "var(--color-gold)", textDecoration: "none" }}>Dundidit Entertainment</a>. Phone: 081 660 7043
+        <div style={{ display: "flex", flexDirection: "column", gap: "2px", alignItems: "flex-end" }}>
+          <div>
+            Website designed and developed by <a href="https://www.awaitsi.co.za" target="_blank" rel="noopener noreferrer" style={{ color: "var(--color-gold)", textDecoration: "none" }}>Awaitsi</a>
+          </div>
+          <div>
+            Contact: <a href="tel:0655443979" style={{ color: "inherit", textDecoration: "none" }}>065 544 3979</a>
+          </div>
         </div>
       </footer>
     </div>

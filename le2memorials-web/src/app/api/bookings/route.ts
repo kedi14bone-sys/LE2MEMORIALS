@@ -138,40 +138,8 @@ export async function POST(request: Request) {
     bookings.push(newBooking);
     writeBookings(bookings);
 
-    // SIMULATED AUTOMATED EMAIL TO OWNER (LE2 Admin Inbox)
-    console.log(`
-========================================================================
-[AUTOMATED EMAIL NOTIFICATION SENT TO ADMIN INBOX]
-To: info@le2memorials.co.za
-Subject: 🔔 NEW Booking & Installation Quote: ${newBooking.id}
-Date: ${new Date().toISOString()}
+    // Simulated automated email to owner is logged via monitoring services in production
 
-Dear LE2 Memorials Team,
-
-A new tombstone booking / quote request has been submitted by a client:
-
-Reference: ${newBooking.id}
-Client Name: ${newBooking.contactName}
-Phone / WhatsApp: ${newBooking.contactPhone}
-Email: ${newBooking.contactEmail}
-Prefer WhatsApp: Yes
-
-Monument Ordered: ${newBooking.productName} (${newBooking.productCode})
-Quote Amount: R ${newBooking.amount.toLocaleString("en-ZA")}
-
-Cemetery Name & Region: ${newBooking.cemeteryLocation}
-Target Province: ${newBooking.installationProvince}
-Expected Unveiling Date: ${newBooking.expectedUnveilingDate}
-
-Additional Notes:
-"${newBooking.additionalNotes}"
-
-Actions Required:
-1. Contact client within 24 hours to confirm monument specifics and unveil deadline.
-2. Draft engraving stencil and send proof via WhatsApp.
-3. Finalize payment deposit to initialize manufacturing.
-========================================================================
-    `);
 
     return NextResponse.json({ success: true, data: newBooking });
   } catch (error: any) {

@@ -9,7 +9,7 @@ import AiChatbot from "../ui/AiChatbot";
 export default function ClientLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   // Check if we are on the Welcome/Coming Soon page
-  const isWelcomePage = pathname === "/";
+  const isWelcomePage = pathname === "/" || pathname === "/index.html";
 
   return (
     <>

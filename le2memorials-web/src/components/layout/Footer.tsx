@@ -170,8 +170,14 @@ export default function Footer() {
             gap: "var(--space-6)",
           }}
         >
-          <div style={{ fontSize: "var(--text-xs)", color: "var(--color-stone)", flex: "1 1 auto" }}>
-            © {new Date().getFullYear()} LE2 Memorials (Pty) Ltd. All Rights Reserved. Website Designed & Developed by <a href="mailto:dundidit.ent@gmail.com" style={{ color: "var(--color-gold)", textDecoration: "none" }}>Dundidit Entertainment</a> (Phone: <a href="tel:0816607043" style={{ color: "inherit", textDecoration: "none" }}>081 660 7043</a>).
+          <div style={{ fontSize: "var(--text-xs)", color: "var(--color-stone)", flex: "1 1 auto", display: "flex", flexDirection: "column", gap: "2px" }}>
+            <div>© {new Date().getFullYear()} LE2 Memorials (Pty) Ltd. All Rights Reserved.</div>
+            <div style={{ marginTop: "4px" }}>
+              Website designed and developed by <a href="https://www.awaitsi.co.za" target="_blank" rel="noopener noreferrer" style={{ color: "var(--color-gold)", textDecoration: "none" }}>Awaitsi</a>
+            </div>
+            <div>
+              Contact: <a href="tel:0655443979" style={{ color: "inherit", textDecoration: "none" }}>065 544 3979</a>
+            </div>
           </div>
 
           {/* Payment Partner Logos */}
