@@ -1,0 +1,47 @@
+[
+  {
+    "id": "LE2-948274",
+    "contactName": "Sipho Nkosi",
+    "contactPhone": "082 123 4567",
+    "contactEmail": "sipho@example.co.za",
+    "productCode": "LE2-P010",
+    "productName": "Executive Black Arch",
+    "cemeteryLocation": "Westpark Cemetery, Johannesburg",
+    "installationProvince": "Gauteng",
+    "expectedUnveilingDate": "2026-07-20",
+    "amount": 35000,
+    "status": "New",
+    "date": "11 July 2026",
+    "additionalNotes": "Requires gold leaf engraving."
+  },
+  {
+    "id": "LE2-928472",
+    "contactName": "Amelia Coetzee",
+    "contactPhone": "071 938 2948",
+    "contactEmail": "amelia@example.co.za",
+    "productCode": "LE2-B001",
+    "productName": "Horizon Flat Single",
+    "cemeteryLocation": "Mamelodi Cemetery, Pretoria",
+    "installationProvince": "Gauteng",
+    "expectedUnveilingDate": "2026-08-15",
+    "amount": 6000,
+    "status": "Quoted",
+    "date": "10 July 2026",
+    "additionalNotes": "Needs a custom cross etching."
+  },
+  {
+    "id": "LE2-918274",
+    "contactName": "Jabulani Mthembu",
+    "contactPhone": "063 847 2849",
+    "contactEmail": "jabu@example.co.za",
+    "productCode": "LE2-P020",
+    "productName": "Royal Gold Dome",
+    "cemeteryLocation": "Westville Cemetery, Durban",
+    "installationProvince": "KwaZulu-Natal",
+    "expectedUnveilingDate": "2026-07-16",
+    "amount": 50000,
+    "status": "Approved",
+    "date": "09 July 2026",
+    "additionalNotes": "Family unveiling ceremony scheduled."
+  }
+]
