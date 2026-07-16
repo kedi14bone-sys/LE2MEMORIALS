@@ -1,6 +1,10 @@
 [build]
-  command = "npm run build"
-  publish = ".next"
+base = "le2memorials-web"
+command = "npm run build"
+
+[[plugins]]
+package = "@netlify/plugin-nextjs"
+  
 
 
 
