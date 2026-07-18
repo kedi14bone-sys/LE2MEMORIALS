@@ -358,7 +358,7 @@ export default function WelcomePage() {
           >
             <span style={{ display: "block", width: 40, height: 1, background: "linear-gradient(90deg, transparent, var(--color-gold))" }} />
             <span style={{ fontSize: "0.62rem", fontWeight: 600, letterSpacing: "0.28em", textTransform: "uppercase", color: "var(--color-gold)" }}>
-              Est. 2020 &nbsp;·&nbsp; South Africa
+              Est. 2026 &nbsp;·&nbsp; South Africa
             </span>
             <span style={{ display: "block", width: 40, height: 1, background: "linear-gradient(90deg, var(--color-gold), transparent)" }} />
           </div>
