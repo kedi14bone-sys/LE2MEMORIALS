@@ -43,5 +43,20 @@
     "status": "Approved",
     "date": "09 July 2026",
     "additionalNotes": "Family unveiling ceremony scheduled."
+  },
+  {
+    "id": "LE2-945196",
+    "contactName": "siphi nkosi",
+    "contactPhone": "0123456+789",
+    "contactEmail": "siphi@gmail.com",
+    "productCode": "LE2-B001",
+    "productName": "Horizon Flat Single",
+    "cemeteryLocation": "Johannesburg",
+    "installationProvince": "Gauteng",
+    "expectedUnveilingDate": "2026-08-01",
+    "amount": 8000,
+    "status": "New",
+    "date": "23 July 2026",
+    "additionalNotes": ""
   }
 ]

@@ -72,7 +72,7 @@ export default function ProductDetailPage() {
         </nav>
 
         {/* Top Product Showcase (Gallery + Details Panel) */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-12)", marginBottom: "var(--space-16)" }}>
+        <div className="grid-2" style={{ gap: "var(--space-12)", marginBottom: "var(--space-16)" }}>
           
           {/* Gallery Column */}
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
@@ -226,9 +226,8 @@ export default function ProductDetailPage() {
 
             {/* Indicators checklist */}
             <div
+              className="grid-2"
               style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
                 gap: "var(--space-3)",
                 borderTop: "1px solid var(--color-ivory)",
                 borderBottom: "1px solid var(--color-ivory)",
@@ -326,7 +325,7 @@ export default function ProductDetailPage() {
             )}
 
             {activeTab === "specs" && (
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-6)" }}>
+              <div className="grid-2" style={{ gap: "var(--space-6)" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
                   <tbody>
                     <tr style={{ borderBottom: "1px solid var(--color-ivory)" }}>

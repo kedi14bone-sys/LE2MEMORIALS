@@ -37,7 +37,7 @@ export default function Footer() {
           <div>
             <div style={{ marginBottom: "var(--space-4)" }}>
               <Image
-                src="/Logo/Logo Web Icon1.jpg"
+                src="/Logo/Le2 Logo Icon.png"
                 alt="LE2 Memorials Logo"
                 width={150}
                 height={45}

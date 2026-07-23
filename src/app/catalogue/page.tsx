@@ -99,7 +99,7 @@ export default function CataloguePage() {
         </div>
 
         {/* Outer Grid (Sidebar + Main Catalogue Grid) */}
-        <div style={{ display: "grid", gridTemplateColumns: "280px 1fr", gap: "var(--space-8)" }}>
+        <div className="catalogue-grid-wrapper" style={{ display: "grid", gap: "var(--space-8)" }}>
           
           {/* 1. FILTER SIDEBAR (Responsive) */}
           <aside
@@ -216,7 +216,7 @@ export default function CataloguePage() {
                 gap: "var(--space-4)",
               }}
             >
-              <div style={{ position: "relative", minWidth: "300px" }}>
+              <div style={{ position: "relative", minWidth: "260px", flexGrow: 1 }}>
                 <input
                   type="text"
                   placeholder="Search products or codes (e.g. BM-01)"
@@ -272,7 +272,7 @@ export default function CataloguePage() {
                   const isCompared = compareList.some((p) => p.id === product.id);
 
                   return (
-                    <div key={product.id} className="card" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+                    <div key={product.id} className="card card-interactive" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
                       <div style={{ position: "relative", height: "220px", width: "100%" }}>
                         <Image
                           src={product.images[0]}

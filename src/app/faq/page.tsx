@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 
 export default function FaqPage() {
-  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const [openIdx, setOpenIdx] = useState<number | null>(0); // Default first item open
 
   const categories = [
     {
@@ -51,13 +51,15 @@ export default function FaqPage() {
     <div style={{ backgroundColor: "var(--color-ivory)", minHeight: "100vh", padding: "var(--space-12) 0" }}>
       <div className="container container-narrow">
         
-        {/* Title */}
-        <div style={{ marginBottom: "var(--space-8)", textAlign: "center" }}>
+        {/* Header */}
+        <div style={{ marginBottom: "var(--space-10)", textAlign: "center" }}>
           <span className="text-overline">Support Hub</span>
-          <h1 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-4xl)" }}>Frequently Asked Questions</h1>
-          <div className="divider-gold" />
-          <p style={{ color: "var(--color-stone)" }}>
-            Have questions about ordering, stone finishes, permits, or payment schedules? Find structured answers below.
+          <h1 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-4xl)", marginTop: "var(--space-2)" }}>
+            Frequently Asked Questions
+          </h1>
+          <div className="divider-gold" style={{ margin: "var(--space-4) auto" }} />
+          <p style={{ color: "var(--color-stone)", maxWidth: "600px", margin: "0 auto" }}>
+            Have questions about ordering, stone finishes, permits, or payment schedules? Find clear answers below.
           </p>
         </div>
 
@@ -65,7 +67,25 @@ export default function FaqPage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-8)" }}>
           {categories.map((cat, catIdx) => (
             <div key={catIdx}>
-              <h3 style={{ fontSize: "var(--text-lg)", fontWeight: "bold", marginBottom: "var(--space-4)", color: "var(--color-gold)" }}>
+              <h3
+                style={{
+                  fontSize: "var(--text-lg)",
+                  fontWeight: "var(--weight-bold)",
+                  marginBottom: "var(--space-4)",
+                  color: "var(--color-gold)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "var(--space-2)",
+                }}
+              >
+                <span
+                  style={{
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "50%",
+                    backgroundColor: "var(--color-gold)",
+                  }}
+                />
                 {cat.title}
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
@@ -76,47 +96,37 @@ export default function FaqPage() {
                   return (
                     <div
                       key={faqIdx}
-                      style={{
-                        backgroundColor: "var(--color-white)",
-                        border: "1px solid var(--color-sand)",
-                        borderRadius: "var(--radius-md)",
-                        overflow: "hidden",
-                        boxShadow: "var(--shadow-xs)",
-                      }}
+                      className={`accordion-item ${isOpen ? "is-open" : ""}`}
                     >
                       <button
+                        className="accordion-trigger"
                         onClick={() => setOpenIdx(isOpen ? null : globalIdx)}
-                        style={{
-                          width: "100%",
-                          padding: "var(--space-4)",
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          background: "none",
-                          border: "none",
-                          cursor: "pointer",
-                          textAlign: "left",
-                        }}
+                        aria-expanded={isOpen}
                       >
-                        <span style={{ fontWeight: "bold", fontSize: "var(--text-sm)" }}>{faq.q}</span>
-                        <span style={{ fontSize: "var(--text-md)", color: "var(--color-gold)" }}>
-                          {isOpen ? "−" : "+"}
+                        <span style={{ fontWeight: "var(--weight-semibold)", fontSize: "var(--text-base)" }}>
+                          {faq.q}
                         </span>
-                      </button>
-                      {isOpen && (
-                        <div
-                          style={{
-                            padding: "0 var(--space-4) var(--space-4) var(--space-4)",
-                            fontSize: "var(--text-sm)",
-                            color: "var(--color-granite)",
-                            lineHeight: "1.6",
-                            borderTop: "1px solid var(--color-ivory)",
-                            paddingTop: "var(--space-3)",
-                          }}
-                        >
-                          {faq.a}
+                        <div className="accordion-icon">
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
                         </div>
-                      )}
+                      </button>
+
+                      <div className="accordion-body-wrapper">
+                        <div className="accordion-body-inner">
+                          <div className="accordion-content">
+                            {faq.a}
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   );
                 })}

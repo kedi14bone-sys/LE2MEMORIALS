@@ -373,7 +373,7 @@ export default function WelcomePage() {
               opacity: visible ? 1 : 0,
               transform: visible ? "scale(1)" : "scale(0.86)",
               transition: "opacity 1s cubic-bezier(0.16,1,0.3,1) 0.25s, transform 1s cubic-bezier(0.16,1,0.3,1) 0.25s",
-              boxShadow: "0 10px 45px rgba(0,0,0,0.6), 0 0 30px rgba(184, 150, 46, 0.15)",
+              boxShadow: "0 10px 45px rgba(0,0,0,0.6), 0 0 30px rgba(244, 160, 26, 0.15)",
             }}
           >
             <div
@@ -381,7 +381,7 @@ export default function WelcomePage() {
                 position: "absolute",
                 inset: 0,
                 borderRadius: 24,
-                border: "1px solid rgba(184,150,46,0.25)",
+                border: "1px solid rgba(244,160,26,0.25)",
                 animation: "le2-pulse-ring 3.2s ease-out infinite",
                 pointerEvents: "none",
               }}
@@ -395,7 +395,7 @@ export default function WelcomePage() {
                 objectFit: "contain",
                 width: "clamp(220px, 45vw, 360px)",
                 height: "auto",
-                filter: "drop-shadow(0 4px 24px rgba(184,150,46,0.25))",
+                filter: "drop-shadow(0 4px 24px rgba(244,160,26,0.25))",
               }}
               priority
             />
@@ -487,8 +487,8 @@ export default function WelcomePage() {
                 <div
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "repeat(4, 1fr)",
-                    gap: "0.75rem",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(60px, 1fr))",
+                    gap: "clamp(0.25rem, 2vw, 0.75rem)",
                   }}
                 >
                   {[

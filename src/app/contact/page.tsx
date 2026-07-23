@@ -136,7 +136,7 @@ export default function ContactPage() {
       {/* ── MAIN CONTENT ─────────────────────────────────────── */}
       <section style={{ padding: "var(--space-16) 0", backgroundColor: "var(--color-ivory)" }}>
         <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: "var(--space-12)", alignItems: "start" }}>
+          <div className="grid-2" style={{ gap: "var(--space-12)", alignItems: "start" }}>
 
             {/* ── LEFT: Info ───────────────────────────────── */}
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
@@ -315,7 +315,7 @@ export default function ContactPage() {
                         onChange={(e) => handleChange("name", e.target.value)}
                       />
                     </div>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-4)" }}>
+                    <div className="grid-2" style={{ gap: "var(--space-4)" }}>
                       <div className="form-group">
                         <label className="form-label" htmlFor="contact-phone">Phone Number *</label>
                         <input
@@ -341,7 +341,7 @@ export default function ContactPage() {
                         />
                       </div>
                     </div>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-4)" }}>
+                    <div className="grid-2" style={{ gap: "var(--space-4)" }}>
                       <div className="form-group">
                         <label className="form-label" htmlFor="contact-province">Your Province</label>
                         <select

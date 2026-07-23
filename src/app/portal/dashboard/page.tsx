@@ -84,7 +84,7 @@ export default function CustomerPortalDashboard() {
         </div>
 
         {/* Outer Portal layout grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "var(--space-8)" }}>
+        <div className="portal-grid-wrapper">
           
           {/* Main Area: Orders & Quotes */}
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-8)" }}>
@@ -150,9 +150,8 @@ export default function CustomerPortalDashboard() {
 
                       {/* Layby tracker info */}
                       <div
+                        className="grid-2"
                         style={{
-                          display: "grid",
-                          gridTemplateColumns: "1fr 1fr",
                           gap: "var(--space-4)",
                           backgroundColor: "var(--color-ivory)",
                           padding: "var(--space-4)",

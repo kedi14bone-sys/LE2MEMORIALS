@@ -183,9 +183,9 @@ export default function Home() {
                 style={{ display: "flex", gap: "var(--space-4)", marginTop: "var(--space-2)" }}
                 className="animate-fade-in-up delay-2"
               >
-                <Link href="/catalogue" className="btn btn-primary btn-lg">
+                {/* <Link href="/catalogue" className="btn btn-primary btn-lg">
                   Browse Catalogue
-                </Link>
+                </Link> */}
                 <Link href="/quote" className="btn btn-white btn-lg btn-secondary" style={{ border: "2px solid var(--color-white)" }}>
                   Request Quotation
                 </Link>
@@ -195,7 +195,7 @@ export default function Home() {
         ))}
 
         {/* Slide Indicator Dots */}
-        <div
+        {/* <div
           style={{
             position: "absolute",
             bottom: "var(--space-8)",
@@ -222,11 +222,11 @@ export default function Home() {
               }}
             />
           ))}
-        </div>
+        </div>*/}
       </section>
 
       {/* 2. VALUE PROPOSITION STATS */}
-      <section
+      {/*<section
         style={{
           backgroundColor: "var(--color-ivory)",
           borderBottom: "1px solid rgba(0,0,0,0.05)",
@@ -289,7 +289,7 @@ export default function Home() {
 
           <div className="grid-3">
             {budgetProducts.map((product) => (
-              <div key={product.id} className="card">
+              <div key={product.id} className="card card-interactive">
                 <div style={{ position: "relative", height: "240px", width: "100%" }}>
                   <Image
                     src={product.images[0]}
@@ -355,7 +355,7 @@ export default function Home() {
 
           <div className="grid-3">
             {premiumProducts.map((product) => (
-              <div key={product.id} className="card">
+              <div key={product.id} className="card card-interactive">
                 <div style={{ position: "relative", height: "240px", width: "100%" }}>
                   <Image
                     src={product.images[0]}
