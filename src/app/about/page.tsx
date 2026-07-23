@@ -102,6 +102,7 @@ export default function AboutPage() {
               fontSize: "clamp(2rem, 5vw, 4rem)",
               lineHeight: 1.1,
               marginTop: "var(--space-3)",
+              color: "var(--color-white)",
             }}
           >
             Crafted in Granite.<br />Built to Last Generations.

@@ -324,7 +324,7 @@ export default function Home() {
                   >
                     <div>
                       <div className="card-price-from">Price fully installed</div>
-                      <div className="card-price">R {product.price.toLocaleString("en-ZA")}</div>
+                      <div className="card-price"><span className="currency-symbol">R</span> {product.price.toLocaleString("en-ZA")}</div>
                     </div>
                     <Link href={`/catalogue/${product.slug}`} className="btn btn-secondary btn-sm">
                       View Details
@@ -390,7 +390,7 @@ export default function Home() {
                   >
                     <div>
                       <div className="card-price-from">Price fully installed</div>
-                      <div className="card-price">R {product.price.toLocaleString("en-ZA")}</div>
+                      <div className="card-price"><span className="currency-symbol">R</span> {product.price.toLocaleString("en-ZA")}</div>
                     </div>
                     <Link href={`/catalogue/${product.slug}`} className="btn btn-secondary btn-sm">
                       View Details

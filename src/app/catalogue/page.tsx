@@ -324,7 +324,7 @@ export default function CataloguePage() {
                         <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)", marginTop: "auto" }}>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                             <span className="card-price-from">Price installed:</span>
-                            <span className="card-price">R {product.price.toLocaleString("en-ZA")}</span>
+                            <span className="card-price"><span className="currency-symbol">R</span> {product.price.toLocaleString("en-ZA")}</span>
                           </div>
 
                           <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "var(--space-2)" }}>

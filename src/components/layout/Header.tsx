@@ -68,31 +68,21 @@ export default function Header() {
             <Image
               src="/Logo/Le2 Logo.png"
               alt="LE2 Memorials Logo"
-              width={140}
-              height={40}
+              width={115}
+              height={33}
               style={{ objectFit: "contain", height: "auto" }}
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hide-mobile" style={{ display: "flex", alignItems: "center", gap: "var(--space-6)" }}>
+          <nav className="hide-mobile" style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
             {navLinks.map((link) => {
               const isActive = pathname === link.path || (link.path !== "/" && pathname.startsWith(link.path));
               return (
                 <Link
                   key={link.path}
                   href={link.path}
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "var(--text-sm)",
-                    fontWeight: isActive ? "var(--weight-semibold)" : "var(--weight-medium)",
-                    color: isActive ? "var(--color-gold)" : "var(--color-charcoal)",
-                    textTransform: "uppercase",
-                    letterSpacing: "var(--tracking-wide)",
-                    transition: "color var(--duration-fast) var(--ease-out)",
-                    padding: "var(--space-2) 0",
-                    borderBottom: isActive ? "2px solid var(--color-gold)" : "2px solid transparent",
-                  }}
+                  className={`desktop-nav-link ${isActive ? "active" : ""}`}
                 >
                   {link.name}
                 </Link>

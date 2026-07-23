@@ -20,10 +20,10 @@
   --color-white: #FFFFFF;
 
   /* Accent: Gold */
-  --color-gold: #B8962E;
-  --color-gold-light: #D4AF5A;
-  --color-gold-pale: #F0E4C4;
-  --color-gold-dark: #8A6F1E;
+  --color-gold: #f4a01a;
+  --color-gold-light: #ffbe4d;
+  --color-gold-pale: #fef0d6;
+  --color-gold-dark: #cc7d00;
 
   /* Semantic */
   --color-success: #2D6A4F;
@@ -309,6 +309,39 @@ p {
 .text-caption {
   font-size: var(--text-sm);
   color: var(--color-stone);
+}
+
+/* --- Currency Symbol Utility --- */
+.currency-symbol {
+  font-size: 0.78em;
+  font-weight: var(--weight-semibold);
+  margin-right: 0.1em;
+  vertical-align: baseline;
+}
+
+/* --- Desktop Nav Links hover effects and size reduction --- */
+.desktop-nav-link {
+  font-family: var(--font-body);
+  font-size: 13px !important;
+  font-weight: var(--weight-medium);
+  color: var(--color-charcoal) !important;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  transition: all var(--duration-fast) var(--ease-out);
+  padding: var(--space-2) 0;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+
+.desktop-nav-link:hover {
+  color: var(--color-gold) !important;
+  border-bottom-color: var(--color-gold) !important;
+}
+
+.desktop-nav-link.active {
+  font-weight: var(--weight-semibold) !important;
+  color: var(--color-gold) !important;
+  border-bottom-color: var(--color-gold) !important;
 }
 
 .text-gold {

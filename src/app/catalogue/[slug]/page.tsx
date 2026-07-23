@@ -18,6 +18,7 @@ export default function ProductDetailPage() {
 
   // Gallery Active Image state
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   // Tabs state
   const [activeTab, setActiveTab] = useState<"desc" | "specs" | "delivery">("desc");
@@ -76,12 +77,14 @@ export default function ProductDetailPage() {
           {/* Gallery Column */}
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
             <div
+              onClick={() => setIsLightboxOpen(true)}
               style={{
                 position: "relative",
                 aspectRatio: "4 / 3",
                 borderRadius: "var(--radius-lg)",
                 overflow: "hidden",
                 border: "1px solid var(--color-ivory)",
+                cursor: "zoom-in",
               }}
             >
               <Image
@@ -90,6 +93,25 @@ export default function ProductDetailPage() {
                 fill
                 style={{ objectFit: "cover" }}
               />
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: "var(--space-3)",
+                  right: "var(--space-3)",
+                  backgroundColor: "rgba(0, 0, 0, 0.6)",
+                  color: "white",
+                  padding: "6px",
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  pointerEvents: "none",
+                }}
+              >
+                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+              </div>
             </div>
 
             {/* Thumbnails Row */}
@@ -142,7 +164,7 @@ export default function ProductDetailPage() {
                   marginTop: "var(--space-1)",
                 }}
               >
-                R {product.price.toLocaleString("en-ZA")}
+                <span className="currency-symbol">R</span> {product.price.toLocaleString("en-ZA")}
               </div>
               <p style={{ fontSize: "var(--text-xs)", color: "var(--color-stone)", marginTop: "var(--space-2)" }}>
                 * Price includes professional site leveling, standard concrete foundation anchoring, and up to 100 engraved headstone characters.
@@ -381,7 +403,7 @@ export default function ProductDetailPage() {
                     <span className="text-caption">{p.code}</span>
                     <h3 className="card-title" style={{ fontSize: "var(--text-md)" }}>{p.name}</h3>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "var(--space-4)" }}>
-                      <span className="card-price">R {p.price.toLocaleString("en-ZA")}</span>
+                      <span className="card-price"><span className="currency-symbol">R</span> {p.price.toLocaleString("en-ZA")}</span>
                       <Link href={`/catalogue/${p.slug}`} className="btn btn-secondary btn-sm">
                         View Specs
                       </Link>
@@ -394,6 +416,61 @@ export default function ProductDetailPage() {
         )}
 
       </div>
+
+      {/* Lightbox Modal */}
+      {isLightboxOpen && (
+        <div
+          onClick={() => setIsLightboxOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            backgroundColor: "rgba(0, 0, 0, 0.85)",
+            zIndex: 1000,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "zoom-out",
+          }}
+        >
+          {/* Close button */}
+          <button
+            onClick={() => setIsLightboxOpen(false)}
+            style={{
+              position: "absolute",
+              top: "var(--space-6)",
+              right: "var(--space-6)",
+              background: "none",
+              border: "none",
+              color: "white",
+              fontSize: "2.5rem",
+              cursor: "pointer",
+              zIndex: 1001,
+            }}
+          >
+            &times;
+          </button>
+          
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              width: "90vw",
+              height: "80vh",
+              maxWidth: "1000px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Image
+              src={product.images[activeImageIdx]}
+              alt={product.name}
+              fill
+              style={{ objectFit: "contain" }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

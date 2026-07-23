@@ -45,6 +45,7 @@ function QuoteBuilderContent() {
         setSelectedProduct(match);
         setSelectedColour(queryColour || match.graniteColours[0] || "");
         setSelectedFinish(queryFinish || match.finish[0] || "");
+        setStep(2); // Skip Step 1 and go directly to Step 2
       }
     }
   }, [queryProductCode, queryColour, queryFinish]);
@@ -267,7 +268,7 @@ function QuoteBuilderContent() {
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                           <h4 style={{ fontSize: "var(--text-md)", fontWeight: "bold" }}>{p.name} ({p.code})</h4>
                           <span style={{ fontWeight: "bold", color: "var(--color-gold)", fontSize: "var(--text-sm)" }}>
-                            R {p.price.toLocaleString("en-ZA")}
+                            <span className="currency-symbol">R</span> {p.price.toLocaleString("en-ZA")}
                           </span>
                         </div>
                         <p style={{ fontSize: "var(--text-xs)", color: "var(--color-stone)", marginTop: "var(--space-1)" }}>
@@ -648,7 +649,7 @@ function QuoteBuilderContent() {
                 <div><strong>Stone Spec:</strong> {selectedColour} ({selectedFinish} finish)</div>
                 <div><strong>Target Cemetery:</strong> {cemeteryLocation} ({installationProvince})</div>
                 <div style={{ borderTop: "1px solid var(--color-sand)", marginTop: "var(--space-2)", paddingTop: "var(--space-2)" }}>
-                  <strong>Indicative Total:</strong> <strong style={{ color: "var(--color-gold)", fontSize: "var(--text-md)" }}>R {totalPrice.toLocaleString("en-ZA")}</strong>
+                  <strong>Indicative Total:</strong> <strong style={{ color: "var(--color-gold)", fontSize: "var(--text-md)" }}><span className="currency-symbol">R</span> {totalPrice.toLocaleString("en-ZA")}</strong>
                 </div>
               </div>
 
