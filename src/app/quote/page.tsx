@@ -92,6 +92,28 @@ function QuoteBuilderContent() {
     setAiSuggestions(suggestions[deceasedRelation] || suggestions.father);
   };
 
+  // Additional options state
+  const [selectedFoundation, setSelectedFoundation] = useState("");
+  const [selectedPictureEngraving, setSelectedPictureEngraving] = useState("");
+  const [selectedFullBody, setSelectedFullBody] = useState("");
+
+  const foundationOptions = [
+    { id: "facebrick_sandstone", name: "Facebrick & Sandstone Foundation", price: 6000 },
+    { id: "sandstone", name: "Sandstone Foundation", price: 9600 },
+    { id: "facebrick", name: "Facebrick Foundation", price: 2500 },
+    { id: "cement_brick", name: "Cement Brick Foundation", price: 1500 },
+  ];
+
+  const pictureEngravingOptions = [
+    { id: "engraving_a4", name: "A4 Picture Engraving", price: 2700 },
+    { id: "engraving_combo", name: "Combo Picture Engraving (Each)", price: 2200 },
+  ];
+
+  const fullBodyOptions = [
+    { id: "fullbody_chips", name: "Caps with Chips", price: 4500 },
+    { id: "fullbody_ledger", name: "Ledger With Caps", price: 6500 },
+  ];
+
   // Auto-calculate running total price
   const totalPrice = useMemo(() => {
     if (!selectedProduct) return 0;
@@ -100,8 +122,18 @@ function QuoteBuilderContent() {
       const match = availableAccessories.find((a) => a.id === accId);
       if (match) total += match.price;
     });
+
+    const foundationMatch = foundationOptions.find((f) => f.id === selectedFoundation);
+    if (foundationMatch) total += foundationMatch.price;
+
+    const engravingMatch = pictureEngravingOptions.find((e) => e.id === selectedPictureEngraving);
+    if (engravingMatch) total += engravingMatch.price;
+
+    const fullBodyMatch = fullBodyOptions.find((b) => b.id === selectedFullBody);
+    if (fullBodyMatch) total += fullBodyMatch.price;
+
     return total;
-  }, [selectedProduct, selectedAccessories]);
+  }, [selectedProduct, selectedAccessories, selectedFoundation, selectedPictureEngraving, selectedFullBody]);
 
   const handleAccessoryToggle = (id: string) => {
     setSelectedAccessories((prev) =>
@@ -417,39 +449,193 @@ function QuoteBuilderContent() {
           {step === 3 && (
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
               <div>
-                <h2 style={{ fontSize: "var(--text-xl)", fontWeight: "bold" }}>Optional Memorial Accessories</h2>
+                <h2 style={{ fontSize: "var(--text-xl)", fontWeight: "bold" }}>Optional Memorial Accessories & Foundations</h2>
                 <p style={{ color: "var(--color-stone)", fontSize: "var(--text-sm)", marginTop: "var(--space-1)" }}>
-                  Complement the monument setup with matching stone elements or security features.
+                  Complement the monument setup with foundation bases, picture engravings, and matching stone elements.
                 </p>
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
-                {availableAccessories.map((acc) => {
-                  const isChecked = selectedAccessories.includes(acc.id);
-                  return (
-                    <label
-                      key={acc.id}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "var(--space-4)",
-                        padding: "var(--space-4)",
-                        border: "1px solid var(--color-sand)",
-                        borderRadius: "var(--radius-md)",
-                        cursor: "pointer",
-                        backgroundColor: isChecked ? "var(--color-ivory)" : "transparent",
-                      }}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={isChecked}
-                        onChange={() => handleAccessoryToggle(acc.id)}
-                        style={{ width: "20px", height: "20px", accentColor: "var(--color-gold)" }}
-                      />
-                      <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)" }}>{acc.name}</span>
-                    </label>
-                  );
-                })}
+              {/* 5. FOUNDATIONS */}
+              <div style={{ padding: "var(--space-4)", backgroundColor: "var(--color-white)", borderRadius: "var(--radius-md)", border: "1px solid var(--color-sand)" }}>
+                <h3 style={{ fontSize: "var(--text-md)", fontWeight: "600", marginBottom: "var(--space-3)", color: "var(--color-obsidian)" }}>
+                  5. Foundations Selection
+                </h3>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "var(--space-3)" }}>
+                  {foundationOptions.map((f) => {
+                    const isSelected = selectedFoundation === f.id;
+                    return (
+                      <label
+                        key={f.id}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "var(--space-3)",
+                          padding: "var(--space-3) var(--space-4)",
+                          border: isSelected ? "2px solid var(--color-gold)" : "1px solid var(--color-sand)",
+                          borderRadius: "var(--radius-md)",
+                          cursor: "pointer",
+                          backgroundColor: isSelected ? "var(--color-gold-pale)" : "transparent",
+                          transition: "all 150ms ease",
+                        }}
+                      >
+                        <input
+                          type="radio"
+                          name="foundation"
+                          checked={isSelected}
+                          onChange={() => setSelectedFoundation(isSelected ? "" : f.id)}
+                          style={{ accentColor: "var(--color-gold)", width: "18px", height: "18px" }}
+                        />
+                        <div>
+                          <div style={{ fontSize: "var(--text-sm)", fontWeight: "600" }}>{f.name}</div>
+                          <div style={{ fontSize: "var(--text-xs)", color: "var(--color-gold-dark)", fontWeight: "bold" }}>
+                            +R{f.price.toLocaleString()}
+                          </div>
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 6. PICTURE ENGRAVING */}
+              <div style={{ padding: "var(--space-4)", backgroundColor: "var(--color-white)", borderRadius: "var(--radius-md)", border: "1px solid var(--color-sand)" }}>
+                <h3 style={{ fontSize: "var(--text-md)", fontWeight: "600", marginBottom: "var(--space-3)", color: "var(--color-obsidian)" }}>
+                  6. Picture Engraving Options
+                </h3>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "var(--space-3)" }}>
+                  {pictureEngravingOptions.map((e) => {
+                    const isSelected = selectedPictureEngraving === e.id;
+                    return (
+                      <label
+                        key={e.id}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "var(--space-3)",
+                          padding: "var(--space-3) var(--space-4)",
+                          border: isSelected ? "2px solid var(--color-gold)" : "1px solid var(--color-sand)",
+                          borderRadius: "var(--radius-md)",
+                          cursor: "pointer",
+                          backgroundColor: isSelected ? "var(--color-gold-pale)" : "transparent",
+                          transition: "all 150ms ease",
+                        }}
+                      >
+                        <input
+                          type="radio"
+                          name="pictureEngraving"
+                          checked={isSelected}
+                          onChange={() => setSelectedPictureEngraving(isSelected ? "" : e.id)}
+                          style={{ accentColor: "var(--color-gold)", width: "18px", height: "18px" }}
+                        />
+                        <div>
+                          <div style={{ fontSize: "var(--text-sm)", fontWeight: "600" }}>{e.name}</div>
+                          <div style={{ fontSize: "var(--text-xs)", color: "var(--color-gold-dark)", fontWeight: "bold" }}>
+                            +R{e.price.toLocaleString()}
+                          </div>
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 7. FULL BODY OPTION */}
+              <div style={{ padding: "var(--space-4)", backgroundColor: "var(--color-white)", borderRadius: "var(--radius-md)", border: "1px solid var(--color-sand)" }}>
+                <h3 style={{ fontSize: "var(--text-md)", fontWeight: "600", marginBottom: "var(--space-3)", color: "var(--color-obsidian)" }}>
+                  7. Full Body Options
+                </h3>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "var(--space-3)" }}>
+                  {fullBodyOptions.map((b) => {
+                    const isSelected = selectedFullBody === b.id;
+                    return (
+                      <label
+                        key={b.id}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "var(--space-3)",
+                          padding: "var(--space-3) var(--space-4)",
+                          border: isSelected ? "2px solid var(--color-gold)" : "1px solid var(--color-sand)",
+                          borderRadius: "var(--radius-md)",
+                          cursor: "pointer",
+                          backgroundColor: isSelected ? "var(--color-gold-pale)" : "transparent",
+                          transition: "all 150ms ease",
+                        }}
+                      >
+                        <input
+                          type="radio"
+                          name="fullBody"
+                          checked={isSelected}
+                          onChange={() => setSelectedFullBody(isSelected ? "" : b.id)}
+                          style={{ accentColor: "var(--color-gold)", width: "18px", height: "18px" }}
+                        />
+                        <div>
+                          <div style={{ fontSize: "var(--text-sm)", fontWeight: "600" }}>{b.name}</div>
+                          <div style={{ fontSize: "var(--text-xs)", color: "var(--color-gold-dark)", fontWeight: "bold" }}>
+                            +R{b.price.toLocaleString()}
+                          </div>
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 8. VASES & STATUES NOTICE */}
+              <div
+                style={{
+                  padding: "var(--space-4)",
+                  backgroundColor: "rgba(244, 160, 26, 0.08)",
+                  borderRadius: "var(--radius-md)",
+                  border: "1px solid var(--color-gold)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "var(--space-3)",
+                }}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-dark)" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <div style={{ fontSize: "var(--text-sm)", color: "var(--color-obsidian)" }}>
+                  <strong>8. Vases & Statues:</strong> Pricing depends on custom size and design requirements. Specify your preferences in the notes section below for a custom sizing quote.
+                </div>
+              </div>
+
+              {/* ACCESSORIES CHECKBOX LIST */}
+              <div>
+                <h3 style={{ fontSize: "var(--text-md)", fontWeight: "600", marginBottom: "var(--space-3)", color: "var(--color-obsidian)" }}>
+                  Additional Accessories
+                </h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
+                  {availableAccessories.map((acc) => {
+                    const isChecked = selectedAccessories.includes(acc.id);
+                    return (
+                      <label
+                        key={acc.id}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "var(--space-4)",
+                          padding: "var(--space-4)",
+                          border: "1px solid var(--color-sand)",
+                          borderRadius: "var(--radius-md)",
+                          cursor: "pointer",
+                          backgroundColor: isChecked ? "var(--color-gold-pale)" : "var(--color-white)",
+                        }}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() => handleAccessoryToggle(acc.id)}
+                          style={{ width: "20px", height: "20px", accentColor: "var(--color-gold)" }}
+                        />
+                        <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)" }}>{acc.name}</span>
+                      </label>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="form-group">

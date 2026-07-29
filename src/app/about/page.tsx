@@ -285,6 +285,90 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ── MILESTONES TIMELINE ─────────────────────────────── */}
+      <section style={{ padding: "var(--space-20) 0", backgroundColor: "#111111", color: "var(--color-white)" }}>
+        <div className="container" style={{ maxWidth: "900px" }}>
+          <RevealBlock delay={0}>
+            <div style={{ textAlign: "center", marginBottom: "var(--space-12)" }}>
+              <span className="text-overline" style={{ color: "var(--color-gold)" }}>Our Journey</span>
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--color-white)", marginTop: "var(--space-2)" }}>
+                Milestones & Vision
+              </h2>
+              <div style={{ width: "60px", height: "3px", background: "var(--color-gold)", margin: "var(--space-4) auto" }} />
+            </div>
+          </RevealBlock>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
+            {[
+              {
+                year: "2026",
+                title: "Official Founding & Online Launch",
+                desc: "LE2 Memorials founded in Midrand, South Africa by the Letsela family. Launched our flagship online showroom — bringing digital tombstone selection and instant quotes to families nationwide.",
+              },
+              {
+                year: "2026",
+                title: "WhatsApp-First Customer Support & National Coverage",
+                desc: "Established dedicated stonemason installation teams across all 9 South African provinces with seamless WhatsApp-first order tracking and digital proof approvals.",
+              },
+              {
+                year: "2026",
+                title: "Flexible Lay-By Payment Plans",
+                desc: "Introduced zero-interest 3 to 9 month lay-by payment plans to make premium Zimbabwe Black and Rustenburg Grey granite monuments accessible to all families.",
+              },
+              {
+                year: "2026",
+                title: "Budget & Executive Range Expansion",
+                desc: "Expanded our digital catalogue to 160+ tombstone models — featuring precision picture engraving, forged perimeter fencing, and full-body ledger options.",
+              },
+            ].map((milestone, idx) => (
+              <RevealBlock key={idx} delay={idx * 0.1}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "100px 1fr",
+                    gap: "var(--space-6)",
+                    alignItems: "flex-start",
+                    padding: "var(--space-6)",
+                    backgroundColor: "rgba(255, 255, 255, 0.04)",
+                    borderRadius: "var(--radius-lg)",
+                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
+                    <span
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontSize: "var(--text-2xl)",
+                        fontWeight: 700,
+                        color: "var(--color-gold)",
+                      }}
+                    >
+                      {milestone.year}
+                    </span>
+                    <span
+                      style={{
+                        width: "8px",
+                        height: "8px",
+                        borderRadius: "50%",
+                        backgroundColor: "var(--color-gold)",
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: "var(--text-lg)", color: "var(--color-white)", marginBottom: "var(--space-2)" }}>
+                      {milestone.title}
+                    </h3>
+                    <p style={{ color: "var(--color-sand)", fontSize: "var(--text-sm)", lineHeight: 1.7 }}>
+                      {milestone.desc}
+                    </p>
+                  </div>
+                </div>
+              </RevealBlock>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA STRIP ───────────────────────────────────────── */}
       <section
         style={{

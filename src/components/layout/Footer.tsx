@@ -136,9 +136,9 @@ export default function Footer() {
                   <circle cx="12" cy="10" r="3" />
                 </svg>
                 <span>
-                  123 Monument Way,
+                  12621 Mampho Street,
                   <br />
-                  Johannesburg, South Africa
+                  Midrand, South Africa
                 </span>
               </li>
               <li style={{ display: "flex", gap: "var(--space-2)", alignItems: "center" }}>

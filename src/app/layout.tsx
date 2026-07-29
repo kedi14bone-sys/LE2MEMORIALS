@@ -1,30 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Cormorant_Garamond, Poppins } from "next/font/google";
 import "./globals.css";
 import ClientLayoutWrapper from "@/components/layout/ClientLayoutWrapper";
-
-// Configure premium fonts
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "LE2 Memorials | Premium Tombstones & Monuments South Africa",
@@ -52,6 +28,11 @@ export const metadata: Metadata = {
     title: "LE2 Memorials | Premium Tombstones",
     description: "Elegant and durable granite monuments crafted with care.",
   },
+  icons: {
+    icon: "/Logo/circle-icon.png",
+    shortcut: "/Logo/circle-icon.png",
+    apple: "/Logo/circle-icon.png",
+  },
   robots: "index, follow",
 };
 
@@ -66,13 +47,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${cormorant.variable} ${poppins.variable}`}>
+    <html lang="en">
       <head>
-        {/* Set fonts variables globally */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
         <style>{`
           :root {
-            --font-display: var(--font-poppins), sans-serif;
-            --font-body: var(--font-inter), sans-serif;
+            --font-display: 'Poppins', 'Cormorant Garamond', 'Georgia', serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           }
         `}</style>
       </head>

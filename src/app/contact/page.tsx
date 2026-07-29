@@ -7,7 +7,7 @@ const BUSINESS = {
   phone: "062 733 6016",
   whatsapp: "27627336016",
   email: "info@le2memorials.co.za",
-  address: "Johannesburg, Gauteng, South Africa",
+  address: "12621 Mampho Street, Midrand, South Africa",
   hours: "Mon–Fri: 08:00–17:00 | Sat: 09:00–13:00 | Sun: Closed",
   provinces: ["Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "North West", "Free State"],
 };
