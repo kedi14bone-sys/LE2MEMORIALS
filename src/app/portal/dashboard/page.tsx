@@ -45,7 +45,7 @@ export default function CustomerPortalDashboard() {
   return (
     <div style={{ backgroundColor: "var(--color-ivory)", minHeight: "100vh", padding: "var(--space-12) 0" }}>
       <div className="container">
-        
+
         {/* Portal Header */}
         <div
           style={{
@@ -85,10 +85,10 @@ export default function CustomerPortalDashboard() {
 
         {/* Outer Portal layout grid */}
         <div className="portal-grid-wrapper">
-          
+
           {/* Main Area: Orders & Quotes */}
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-8)" }}>
-            
+
             {/* Active Orders Section */}
             <section
               style={{
@@ -101,7 +101,7 @@ export default function CustomerPortalDashboard() {
               <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-2xl)", marginBottom: "var(--space-4)" }}>
                 Active Memorial Orders
               </h2>
-              
+
               {activeOrders.length === 0 ? (
                 <p style={{ color: "var(--color-stone)" }}>You have no active manufacturing orders.</p>
               ) : (
@@ -261,7 +261,7 @@ export default function CustomerPortalDashboard() {
 
           {/* Sidebar Area: Contact Stonemason & Upload grave permits */}
           <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-8)" }}>
-            
+
             {/* File upload box */}
             <section
               style={{
@@ -278,7 +278,7 @@ export default function CustomerPortalDashboard() {
               <p style={{ color: "var(--color-stone)", fontSize: "var(--text-xs)", lineHeight: "1.5" }}>
                 Upload cemetery approval letters, grave permits, or layouts so we can proceed with engraving.
               </p>
-              
+
               <div
                 style={{
                   border: "2px dashed var(--color-sand)",

@@ -303,23 +303,9 @@ export default function AboutPage() {
               {
                 year: "2026",
                 title: "Official Founding & Online Launch",
-                desc: "LE2 Memorials founded in Midrand, South Africa by the Letsela family. Launched our flagship online showroom — bringing digital tombstone selection and instant quotes to families nationwide.",
+                desc: "LE2 Memorials founded in Midrand, South Africa.",
               },
-              {
-                year: "2026",
-                title: "WhatsApp-First Customer Support & National Coverage",
-                desc: "Established dedicated stonemason installation teams across all 9 South African provinces with seamless WhatsApp-first order tracking and digital proof approvals.",
-              },
-              {
-                year: "2026",
-                title: "Flexible Lay-By Payment Plans",
-                desc: "Introduced zero-interest 3 to 9 month lay-by payment plans to make premium Zimbabwe Black and Rustenburg Grey granite monuments accessible to all families.",
-              },
-              {
-                year: "2026",
-                title: "Budget & Executive Range Expansion",
-                desc: "Expanded our digital catalogue to 160+ tombstone models — featuring precision picture engraving, forged perimeter fencing, and full-body ledger options.",
-              },
+
             ].map((milestone, idx) => (
               <RevealBlock key={idx} delay={idx * 0.1}>
                 <div
