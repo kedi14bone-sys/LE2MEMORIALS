@@ -652,6 +652,16 @@ p {
   min-height: 120px;
 }
 
+.input-error {
+  border-color: var(--color-error) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12) !important;
+}
+
+.input-error:focus {
+  border-color: var(--color-error) !important;
+}
+
+
 /* ============================================================
    9. SECTION HEADERS
    ============================================================ */

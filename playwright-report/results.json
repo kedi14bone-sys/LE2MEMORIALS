@@ -1,0 +1,1673 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\playwright.config.ts",
+    "rootDir": "C:/Users/4waya/OneDrive/Documents/Awaitsi/Side Projects/LE2MEMORIALS/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/4waya/OneDrive/Documents/Awaitsi/Side Projects/LE2MEMORIALS/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/4waya/OneDrive/Documents/Awaitsi/Side Projects/LE2MEMORIALS/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/4waya/OneDrive/Documents/Awaitsi/Side Projects/LE2MEMORIALS/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "mobile-chrome",
+        "name": "mobile-chrome",
+        "testDir": "C:/Users/4waya/OneDrive/Documents/Awaitsi/Side Projects/LE2MEMORIALS/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "playwright-report/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 4,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "auth.spec.ts",
+      "file": "auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "LE2 Memorials Authentication & Authorization System",
+          "file": "auth.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "Customer Portal Authentication",
+              "file": "auth.spec.ts",
+              "line": 5,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "should prevent unauthenticated access to protected portal page and redirect to login",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "timedOut",
+                          "duration": 35576,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:30:29.418Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-4145e--page-and-redirect-to-login-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-7d778901408ed0eea64b",
+                  "file": "auth.spec.ts",
+                  "line": 7,
+                  "column": 9
+                },
+                {
+                  "title": "should render complete Customer Login page UI",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "timedOut",
+                          "duration": 35574,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:30:29.657Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-b71d7-lete-Customer-Login-page-UI-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-5ad456cec6e515f53be8",
+                  "file": "auth.spec.ts",
+                  "line": 12,
+                  "column": 9
+                },
+                {
+                  "title": "should validate required fields on customer login form",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "timedOut",
+                          "duration": 35576,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:30:29.366Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-293ab-elds-on-customer-login-form-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-da2aff5cf8e1a4b92ba4",
+                  "file": "auth.spec.ts",
+                  "line": 21,
+                  "column": 9
+                },
+                {
+                  "title": "should display 'Invalid email or password' error for unsuccessful login attempt",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "timedOut",
+                          "duration": 35576,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:30:29.306Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-a000d--unsuccessful-login-attempt-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-4ec7f255839efbd3fdcf",
+                  "file": "auth.spec.ts",
+                  "line": 28,
+                  "column": 9
+                },
+                {
+                  "title": "should navigate to Customer Registration request placeholder page",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 4,
+                          "parallelIndex": 0,
+                          "status": "timedOut",
+                          "duration": 30595,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:32:32.056Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-b677e-on-request-placeholder-page-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-db1a5430ba7bdbfc961b",
+                  "file": "auth.spec.ts",
+                  "line": 39,
+                  "column": 9
+                },
+                {
+                  "title": "should submit customer pre-registration request successfully",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 5,
+                          "parallelIndex": 1,
+                          "status": "timedOut",
+                          "duration": 30039,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:32:40.761Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-6a233-ration-request-successfully-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-617af8f384700bc3e0bc",
+                  "file": "auth.spec.ts",
+                  "line": 46,
+                  "column": 9
+                },
+                {
+                  "title": "should prevent unauthenticated access to protected portal page and redirect to login",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 16,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 12623,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:35:54.445Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-f8b480fd3f89be7961d4",
+                  "file": "auth.spec.ts",
+                  "line": 7,
+                  "column": 9
+                },
+                {
+                  "title": "should render complete Customer Login page UI",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 17,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 5736,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:36:02.357Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-ef88dc9425b2125b7ce7",
+                  "file": "auth.spec.ts",
+                  "line": 12,
+                  "column": 9
+                },
+                {
+                  "title": "should validate required fields on customer login form",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 16,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 8345,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:36:07.865Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-bc940618f0a7325c0f68",
+                  "file": "auth.spec.ts",
+                  "line": 21,
+                  "column": 9
+                },
+                {
+                  "title": "should display 'Invalid email or password' error for unsuccessful login attempt",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 17,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 11748,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:36:09.320Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-ab01c2d2cd68e651c65a",
+                  "file": "auth.spec.ts",
+                  "line": 28,
+                  "column": 9
+                },
+                {
+                  "title": "should navigate to Customer Registration request placeholder page",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 18,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 14613,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:36:10.907Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-458589d5fe849452b708",
+                  "file": "auth.spec.ts",
+                  "line": 39,
+                  "column": 9
+                },
+                {
+                  "title": "should submit customer pre-registration request successfully",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 19,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 14747,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:36:11.744Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-3853b0de1ca45e412450",
+                  "file": "auth.spec.ts",
+                  "line": 46,
+                  "column": 9
+                }
+              ]
+            },
+            {
+              "title": "Admin Portal Authentication & Access Control",
+              "file": "auth.spec.ts",
+              "line": 58,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "should prevent unauthenticated access to admin dashboard and redirect to login",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 6,
+                          "parallelIndex": 2,
+                          "status": "timedOut",
+                          "duration": 30053,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:32:40.778Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-5c715-board-and-redirect-to-login-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-19ead25cdf24e857c736",
+                  "file": "auth.spec.ts",
+                  "line": 60,
+                  "column": 9
+                },
+                {
+                  "title": "should render Admin Login interface",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 7,
+                          "parallelIndex": 3,
+                          "status": "timedOut",
+                          "duration": 32218,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded while setting up \"page\".\u001b[39m"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:32:41.691Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-3b789-ender-Admin-Login-interface-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-4d930e44c0ac7b4bd709",
+                  "file": "auth.spec.ts",
+                  "line": 65,
+                  "column": 9
+                },
+                {
+                  "title": "should display error message on invalid admin credentials",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 8,
+                          "parallelIndex": 2,
+                          "status": "timedOut",
+                          "duration": 42639,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                            },
+                            {
+                              "location": {
+                                "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\auth.spec.ts",
+                                "column": 18,
+                                "line": 75
+                              },
+                              "message": "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/admin/login\", waiting until \"load\"\u001b[22m\n\n\n  73 |\n  74 |     test(\"should display error message on invalid admin credentials\", async ({ page }) => {\n> 75 |       await page.goto(\"/admin/login\");\n     |                  ^\n  76 |       await page.locator(\"#admin-email\").fill(\"admin@le2memorials.co.za\");\n  77 |       await page.locator(\"#admin-password\").fill(\"WrongAdminPassword!\");\n  78 |       await page.locator(\"#admin-login-btn\").click();\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\auth.spec.ts:75:18"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:33:25.213Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-fa8ac-n-invalid-admin-credentials-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-af23269c5155a72f935d",
+                  "file": "auth.spec.ts",
+                  "line": 74,
+                  "column": 9
+                },
+                {
+                  "title": "should authenticate successfully with official admin credentials and access dashboard",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        {
+                          "workerIndex": 9,
+                          "parallelIndex": 1,
+                          "status": "timedOut",
+                          "duration": 42932,
+                          "error": {
+                            "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                            "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                          },
+                          "errors": [
+                            {
+                              "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                            },
+                            {
+                              "location": {
+                                "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\auth.spec.ts",
+                                "column": 18,
+                                "line": 86
+                              },
+                              "message": "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/admin/login\", waiting until \"load\"\u001b[22m\n\n\n  84 |\n  85 |     test(\"should authenticate successfully with official admin credentials and access dashboard\", async ({ page }) => {\n> 86 |       await page.goto(\"/admin/login\");\n     |                  ^\n  87 |       await page.locator(\"#autofill-admin-btn\").click();\n  88 |       await expect(page.locator(\"#admin-email\")).toHaveValue(\"admin@le2memorials.co.za\");\n  89 |       await expect(page.locator(\"#admin-password\")).toHaveValue(\"Admin@123\");\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\auth.spec.ts:86:18"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:33:29.754Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-93712-ntials-and-access-dashboard-chromium\\error-context.md"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-3b73d8e874967fbd2f18",
+                  "file": "auth.spec.ts",
+                  "line": 85,
+                  "column": 9
+                },
+                {
+                  "title": "should prevent unauthenticated access to admin dashboard and redirect to login",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 16,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 5649,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:36:16.239Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-4999056aaff0ecce2c89",
+                  "file": "auth.spec.ts",
+                  "line": 60,
+                  "column": 9
+                },
+                {
+                  "title": "should render Admin Login interface",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 17,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 3613,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:36:21.088Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-0257efcaacf31063ff9e",
+                  "file": "auth.spec.ts",
+                  "line": 65,
+                  "column": 9
+                },
+                {
+                  "title": "should display error message on invalid admin credentials",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 16,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 4067,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:36:21.903Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-40e29ddd9572c6595b3c",
+                  "file": "auth.spec.ts",
+                  "line": 74,
+                  "column": 9
+                },
+                {
+                  "title": "should authenticate successfully with official admin credentials and access dashboard",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "mobile-chrome",
+                      "projectName": "mobile-chrome",
+                      "results": [
+                        {
+                          "workerIndex": 17,
+                          "parallelIndex": 2,
+                          "status": "failed",
+                          "duration": 13170,
+                          "error": {
+                            "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Quotes & Orders' }) resolved to 2 elements:\n    1) <button>…</button> aka getByText('📋 Quotes & Orders')\n    2) <button>…</button> aka getByText('📋Quotes & Orders')\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Quotes & Orders' })\u001b[22m\n",
+                            "stack": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Quotes & Orders' }) resolved to 2 elements:\n    1) <button>…</button> aka getByText('📋 Quotes & Orders')\n    2) <button>…</button> aka getByText('📋Quotes & Orders')\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Quotes & Orders' })\u001b[22m\n\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\auth.spec.ts:96:67",
+                            "location": {
+                              "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\auth.spec.ts",
+                              "column": 67,
+                              "line": 96
+                            },
+                            "snippet": "\u001b[0m \u001b[90m 94 |\u001b[39m\n \u001b[90m 95 |\u001b[39m       \u001b[90m// Test tab switching\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 96 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Quotes & Orders\"\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 97 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Production\"\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 98 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Payments & Lay-by\"\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 99 |\u001b[39m\u001b[0m"
+                          },
+                          "errors": [
+                            {
+                              "location": {
+                                "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\auth.spec.ts",
+                                "column": 67,
+                                "line": 96
+                              },
+                              "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Quotes & Orders' }) resolved to 2 elements:\n    1) <button>…</button> aka getByText('📋 Quotes & Orders')\n    2) <button>…</button> aka getByText('📋Quotes & Orders')\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Quotes & Orders' })\u001b[22m\n\n\n  94 |\n  95 |       // Test tab switching\n> 96 |       await page.getByRole(\"button\", { name: \"Quotes & Orders\" }).click();\n     |                                                                   ^\n  97 |       await page.getByRole(\"button\", { name: \"Production\" }).click();\n  98 |       await page.getByRole(\"button\", { name: \"Payments & Lay-by\" }).click();\n  99 |\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\auth.spec.ts:96:67"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-07-31T09:36:24.728Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "screenshot",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-93712-ntials-and-access-dashboard-mobile-chrome\\test-failed-1.png"
+                            },
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\auth-LE2-Memorials-Authent-93712-ntials-and-access-dashboard-mobile-chrome\\error-context.md"
+                            }
+                          ],
+                          "errorLocation": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\auth.spec.ts",
+                            "column": 67,
+                            "line": 96
+                          }
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "d748ac400d08b85935ef-cf444b02c0ceffd3ef40",
+                  "file": "auth.spec.ts",
+                  "line": 85,
+                  "column": 9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "production-qa.spec.ts",
+      "file": "production-qa.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "LE2 Memorials Full Site Production QA Audit",
+          "file": "production-qa.spec.ts",
+          "line": 14,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should load every public page without console errors or broken resources",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 40149,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                            "column": 35,
+                            "line": 25
+                          },
+                          "message": "Error: page.goto: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/home\", waiting until \"load\"\u001b[22m\n\n\n  23 |\n  24 |     for (const route of PUBLIC_ROUTES) {\n> 25 |       const response = await page.goto(route.path);\n     |                                   ^\n  26 |       expect(response?.status()).toBe(200);\n  27 |\n  28 |       // SEO & HTML Structure check\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:25:35"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:33:34.855Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-03f67--errors-or-broken-resources-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-7b03e62ab00cd2f3c7d5",
+              "file": "production-qa.spec.ts",
+              "line": 16,
+              "column": 7
+            },
+            {
+              "title": "should verify header & footer navigation links operate properly",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 40046,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                            "column": 16,
+                            "line": 46
+                          },
+                          "message": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/home\", waiting until \"load\"\u001b[22m\n\n\n  44 |\n  45 |   test(\"should verify header & footer navigation links operate properly\", async ({ page }) => {\n> 46 |     await page.goto(\"/home\");\n     |                ^\n  47 |\n  48 |     // Click Catalogue in header\n  49 |     await page.getByRole(\"link\", { name: \"Catalogue\" }).first().click();\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:46:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:33:50.863Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-3c7d5-tion-links-operate-properly-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-8a7bb933f96080aa6d9b",
+              "file": "production-qa.spec.ts",
+              "line": 45,
+              "column": 7
+            },
+            {
+              "title": "should verify Contact form submission works",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 2,
+                      "status": "timedOut",
+                      "duration": 40044,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                            "column": 16,
+                            "line": 66
+                          },
+                          "message": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/contact\", waiting until \"load\"\u001b[22m\n\n\n  64 |\n  65 |   test(\"should verify Contact form submission works\", async ({ page }) => {\n> 66 |     await page.goto(\"/contact\");\n     |                ^\n  67 |\n  68 |     await page.locator('input[name=\"name\"]').fill(\"Playwright Automated Tester\");\n  69 |     await page.locator('input[name=\"email\"]').fill(\"qa@le2memorials.co.za\");\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:66:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:34:45.505Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-4bfac-ntact-form-submission-works-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-1614df8c1116be630d10",
+              "file": "production-qa.spec.ts",
+              "line": 65,
+              "column": 7
+            },
+            {
+              "title": "should verify Mobile Responsiveness",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 40035,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                            "column": 16,
+                            "line": 82
+                          },
+                          "message": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/home\", waiting until \"load\"\u001b[22m\n\n\n  80 |   test(\"should verify Mobile Responsiveness\", async ({ page, isMobile }) => {\n  81 |     await page.setViewportSize({ width: 375, height: 812 });\n> 82 |     await page.goto(\"/home\");\n     |                ^\n  83 |\n  84 |     // Header logo should remain visible on mobile\n  85 |     await expect(page.locator(\"header\")).toBeVisible();\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:82:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:34:46.033Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-5aea8-erify-Mobile-Responsiveness-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-a1499fb222cc99df7fd8",
+              "file": "production-qa.spec.ts",
+              "line": 80,
+              "column": 7
+            },
+            {
+              "title": "should verify Security: Admin pages block unauthorized users",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 39379,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:35:05.679Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-71a16-es-block-unauthorized-users-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-bb3ae2a2384b1dd587c1",
+              "file": "production-qa.spec.ts",
+              "line": 92,
+              "column": 7
+            },
+            {
+              "title": "should verify Security: Customer Portal pages block unauthorized users",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 36318,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                            "column": 18,
+                            "line": 114
+                          },
+                          "message": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/portal/quotes\", waiting until \"load\"\u001b[22m\n\n\n  112 |\n  113 |     for (const route of protectedPortalRoutes) {\n> 114 |       await page.goto(route);\n      |                  ^\n  115 |       await expect(page).toHaveURL(/\\/portal\\/login/);\n  116 |     }\n  117 |   });\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:114:18"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:35:10.886Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-9171a-es-block-unauthorized-users-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-f17ba8a861e0430649fc",
+              "file": "production-qa.spec.ts",
+              "line": 103,
+              "column": 7
+            },
+            {
+              "title": "should load every public page without console errors or broken resources",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 40030,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                            "column": 35,
+                            "line": 25
+                          },
+                          "message": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/catalogue\", waiting until \"load\"\u001b[22m\n\n\n  23 |\n  24 |     for (const route of PUBLIC_ROUTES) {\n> 25 |       const response = await page.goto(route.path);\n     |                                   ^\n  26 |       expect(response?.status()).toBe(200);\n  27 |\n  28 |       // SEO & HTML Structure check\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:25:35"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:36:26.000Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-03f67--errors-or-broken-resources-mobile-chrome\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-c513cf5a4ff955b37945",
+              "file": "production-qa.spec.ts",
+              "line": 16,
+              "column": 7
+            },
+            {
+              "title": "should verify header & footer navigation links operate properly",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 18,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 19219,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/catalogue/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/home\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    6 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://localhost:3000/home\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/catalogue/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/home\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    6 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://localhost:3000/home\"\u001b[22m\n\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:50:24",
+                        "location": {
+                          "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                          "column": 24,
+                          "line": 50
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 48 |\u001b[39m     \u001b[90m// Click Catalogue in header\u001b[39m\n \u001b[90m 49 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Catalogue\"\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 50 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/catalogue/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 51 |\u001b[39m\n \u001b[90m 52 |\u001b[39m     \u001b[90m// Click Contact in header\u001b[39m\n \u001b[90m 53 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Contact\"\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                            "column": 24,
+                            "line": 50
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/catalogue/\u001b[39m\nReceived string:  \u001b[31m\"http://localhost:3000/home\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    6 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m      - unexpected value \"http://localhost:3000/home\"\u001b[22m\n\n\n  48 |     // Click Catalogue in header\n  49 |     await page.getByRole(\"link\", { name: \"Catalogue\" }).first().click();\n> 50 |     await expect(page).toHaveURL(/\\/catalogue/);\n     |                        ^\n  51 |\n  52 |     // Click Contact in header\n  53 |     await page.getByRole(\"link\", { name: \"Contact\" }).first().click();\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:50:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:36:28.273Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-3c7d5-tion-links-operate-properly-mobile-chrome\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                        "column": 24,
+                        "line": 50
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-853e67ec9605aa5f7871",
+              "file": "production-qa.spec.ts",
+              "line": 45,
+              "column": 7
+            },
+            {
+              "title": "should verify Contact form submission works",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 19,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 40445,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                            "column": 16,
+                            "line": 66
+                          },
+                          "message": "Error: page.goto: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3000/contact\", waiting until \"load\"\u001b[22m\n\n\n  64 |\n  65 |   test(\"should verify Contact form submission works\", async ({ page }) => {\n> 66 |     await page.goto(\"/contact\");\n     |                ^\n  67 |\n  68 |     await page.locator('input[name=\"name\"]').fill(\"Playwright Automated Tester\");\n  69 |     await page.locator('input[name=\"email\"]').fill(\"qa@le2memorials.co.za\");\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:66:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:36:28.824Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-4bfac-ntact-form-submission-works-mobile-chrome\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-4bfac-ntact-form-submission-works-mobile-chrome\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-5486b919ae531db4abdc",
+              "file": "production-qa.spec.ts",
+              "line": 65,
+              "column": 7
+            },
+            {
+              "title": "should verify Mobile Responsiveness",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 20,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 13336,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h1')\nExpected: visible\nError: strict mode violation: locator('h1') resolved to 2 elements:\n    1) <h1>Our Monument Catalogue</h1> aka getByRole('heading', { name: 'Our Monument Catalogue' })\n    2) <h1>Our Monument Catalogue</h1> aka getByText('Our Monument Catalogue').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h1')\u001b[22m\n\u001b[2m    2 × locator resolved to <h1>Our Monument Catalogue</h1>\u001b[22m\n\u001b[2m      - unexpected value \"hidden\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h1')\nExpected: visible\nError: strict mode violation: locator('h1') resolved to 2 elements:\n    1) <h1>Our Monument Catalogue</h1> aka getByRole('heading', { name: 'Our Monument Catalogue' })\n    2) <h1>Our Monument Catalogue</h1> aka getByText('Our Monument Catalogue').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h1')\u001b[22m\n\u001b[2m    2 × locator resolved to <h1>Our Monument Catalogue</h1>\u001b[22m\n\u001b[2m      - unexpected value \"hidden\"\u001b[22m\n\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:89:38",
+                        "location": {
+                          "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                          "column": 38,
+                          "line": 89
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 87 |\u001b[39m     \u001b[90m// Catalogue should render products in single or 2-column mobile grid\u001b[39m\n \u001b[90m 88 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/catalogue\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 89 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"h1\"\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 90 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 91 |\u001b[39m\n \u001b[90m 92 |\u001b[39m   test(\u001b[32m\"should verify Security: Admin pages block unauthorized users\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                            "column": 38,
+                            "line": 89
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('h1')\nExpected: visible\nError: strict mode violation: locator('h1') resolved to 2 elements:\n    1) <h1>Our Monument Catalogue</h1> aka getByRole('heading', { name: 'Our Monument Catalogue' })\n    2) <h1>Our Monument Catalogue</h1> aka getByText('Our Monument Catalogue').nth(1)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('h1')\u001b[22m\n\u001b[2m    2 × locator resolved to <h1>Our Monument Catalogue</h1>\u001b[22m\n\u001b[2m      - unexpected value \"hidden\"\u001b[22m\n\n\n  87 |     // Catalogue should render products in single or 2-column mobile grid\n  88 |     await page.goto(\"/catalogue\");\n> 89 |     await expect(page.locator(\"h1\")).toBeVisible();\n     |                                      ^\n  90 |   });\n  91 |\n  92 |   test(\"should verify Security: Admin pages block unauthorized users\", async ({ page }) => {\n    at C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts:89:38"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:37:37.373Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-5aea8-erify-Mobile-Responsiveness-mobile-chrome\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\test-results\\production-qa-LE2-Memorial-5aea8-erify-Mobile-Responsiveness-mobile-chrome\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\4waya\\OneDrive\\Documents\\Awaitsi\\Side Projects\\LE2MEMORIALS\\e2e\\production-qa.spec.ts",
+                        "column": 38,
+                        "line": 89
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-c5c9126ac53a3f588d85",
+              "file": "production-qa.spec.ts",
+              "line": 80,
+              "column": 7
+            },
+            {
+              "title": "should verify Security: Admin pages block unauthorized users",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 21,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8981,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:37:41.583Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-1c65a91ab27989479e50",
+              "file": "production-qa.spec.ts",
+              "line": 92,
+              "column": 7
+            },
+            {
+              "title": "should verify Security: Customer Portal pages block unauthorized users",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile-chrome",
+                  "projectName": "mobile-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 22,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7150,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-31T09:37:51.389Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "445e3a6b2e00f4c01dc1-ea33e58bdde21a752fe8",
+              "file": "production-qa.spec.ts",
+              "line": 103,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-31T09:30:21.662Z",
+    "duration": 488486.064,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 21,
+    "flaky": 0
+  }
+}

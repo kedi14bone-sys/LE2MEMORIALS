@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { products } from "@/data/products";
+import InteractiveFaq from "@/components/ui/InteractiveFaq";
 
 export default function Home() {
   // Hero slider state
@@ -61,38 +62,7 @@ export default function Home() {
     },
   ];
 
-  // FAQ state
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const faqs = [
-    {
-      q: "What is included in the tombstone price?",
-      a: "Our listed prices include the tombstone, standard headstone lettering (engraving up to 100 characters), professional installation at the cemetery, and a 10 to 30 year granite warranty depending on the range selected. Accessories are optional add-ons.",
-    },
-    {
-      q: "How does the lay-by payment option work?",
-      a: "We offer an interest-free lay-by payment plan. You pay a minimum deposit of 30% to secure the order and material price, then pay off the balance over 3 to 9 months. Manufacturing and installation commence once the final payment is cleared.",
-    },
-    {
-      q: "What materials do you use for your tombstones?",
-      a: "We manufacture our monuments exclusively using premium, weather-resistant natural granite. Popular options include local Rustenburg Grey, Zimbabwe Black, African Red, and luxury Capricorn Gold. We do not use low-quality reconstituted stone.",
-    },
-    {
-      q: "How long does manufacturing and installation take?",
-      a: "For our Budget Range, delivery and installation take approximately 14 days from design approval. Premium and custom monuments take 21 to 28 days due to the specialized carving, polishing, and architectural details required.",
-    },
-    {
-      q: "Can you assist with cemetery permits and documentation?",
-      a: "Yes, we guide you through the process. Our customer support team helps you obtain and fill out the cemetery permission letters, grave number verifications, and municipal installation permits.",
-    },
-    {
-      q: "Which areas in South African do you install tombstones in?",
-      a: "We have fully equipped installation teams serving Gauteng, KwaZulu-Natal, Limpopo, Mpumalanga, North West, and Free State. Contact us to verify your local cemetery's coverage.",
-    },
-  ];
 
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
 
   // Filter products for homepage previews
   const budgetProducts = products.filter((p) => p.range === "budget").slice(0, 3);
@@ -572,79 +542,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. FAQ ACCORDION */}
-      <section className="section bg-white">
-        <div className="container container-narrow">
+      {/* 7. FAQ SECTION — INTERACTIVE */}
+      <section className="section bg-white" id="faq">
+        <div className="container">
           <div className="section-header">
-            <span className="text-overline">Information Center</span>
+            <span className="text-overline">Information Centre</span>
             <h2>Frequently Asked Questions</h2>
             <div className="divider-gold" />
-            <p>Get answers to common queries regarding material selection, lay-by contracts, and grave permits.</p>
+            <p>Search or browse by category — get instant answers about lay-by plans, granite materials, cemetery permits, and installations.</p>
           </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
-            {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div
-                  key={index}
-                  style={{
-                    border: "1px solid var(--color-ivory)",
-                    borderRadius: "var(--radius-md)",
-                    overflow: "hidden",
-                    backgroundColor: isOpen ? "var(--color-ivory)" : "var(--color-white)",
-                    transition: "all var(--duration-normal) var(--ease-out)",
-                  }}
-                >
-                  <button
-                    onClick={() => toggleFaq(index)}
-                    style={{
-                      width: "100%",
-                      padding: "var(--space-4) var(--space-6)",
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      textAlign: "left",
-                    }}
-                  >
-                    <span style={{ fontSize: "var(--text-base)", fontWeight: "var(--weight-semibold)", color: "var(--color-obsidian)" }}>
-                      {faq.q}
-                    </span>
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="var(--color-stone)"
-                      strokeWidth="2"
-                      style={{
-                        transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-                        transition: "transform var(--duration-normal)",
-                      }}
-                    >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </button>
-                  {isOpen && (
-                    <div
-                      style={{
-                        padding: "0 var(--space-6) var(--space-4) var(--space-6)",
-                        fontSize: "var(--text-sm)",
-                        color: "var(--color-granite)",
-                        lineHeight: "1.6",
-                        animation: "fadeIn var(--duration-normal) var(--ease-out) both",
-                      }}
-                    >
-                      <p>{faq.a}</p>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+          <InteractiveFaq limit={6} />
         </div>
       </section>
 

@@ -8,8 +8,15 @@ import AiChatbot from "../ui/AiChatbot";
 
 export default function ClientLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  // Check if we are on the Welcome/Coming Soon page
+  // Welcome/splash page — no chrome
   const isWelcomePage = pathname === "/" || pathname === "/index.html";
+  // Portal and admin have their own full-screen shell layout
+  const isPortalOrAdmin = pathname?.startsWith("/portal") || pathname?.startsWith("/admin");
+
+  // Fully custom layout for portal/admin — render children only
+  if (isPortalOrAdmin) {
+    return <>{children}</>;
+  }
 
   return (
     <>
@@ -24,11 +31,11 @@ export default function ClientLayoutWrapper({ children }: { children: React.Reac
       {!isWelcomePage && <Header />}
 
       {/* Main Content Wrapper */}
-      <main 
-        id="main-content" 
-        style={{ 
-          paddingTop: isWelcomePage ? 0 : "var(--header-height)", 
-          minHeight: isWelcomePage ? "100vh" : "80vh" 
+      <main
+        id="main-content"
+        style={{
+          paddingTop: isWelcomePage ? 0 : "var(--header-height)",
+          minHeight: isWelcomePage ? "100vh" : "80vh",
         }}
       >
         {children}

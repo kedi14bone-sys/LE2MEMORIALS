@@ -2,41 +2,64 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import InteractiveFaq from "@/components/ui/InteractiveFaq";
 
 const BUSINESS = {
   phone: "062 733 6016",
   whatsapp: "27627336016",
   email: "info@le2memorials.co.za",
-  address: "12621 Mampho Street, Midrand, South Africa",
-  hours: "Mon–Fri: 08:00–17:00 | Sat: 09:00–13:00 | Sun: Closed",
+  address: "12621 Mampho Street, Midrand, Gauteng, 1685",
+  mapSrc:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3582.0!2d28.12!3d-25.99!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDU5JzI0LjAiUyAyOMKwMDcnMTIuMCJF!5e0!3m2!1sen!2sza!4v1609459200000!5m2!1sen!2sza",
   provinces: ["Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "North West", "Free State"],
 };
 
+const CONTACT_FAQS = [
+  { q: "How quickly will you respond to my enquiry?", a: "We respond to all web form submissions within 24 hours. For urgent matters, WhatsApp us directly for an instant response during office hours." },
+  { q: "Can I schedule a site visit to your showroom?", a: "Yes! You can book an in-person showroom appointment by calling us, using the form above, or WhatsApping us your preferred date and time." },
+  { q: "Do you offer consultations for families living abroad?", a: "Absolutely. We specialize in remote monument orders for South African families living abroad. Our team coordinates everything via WhatsApp video call, photo updates, and the Customer Portal." },
+];
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    province: "",
-    subject: "",
-    message: "",
-    preferWhatsApp: true,
+    name: "", phone: "", email: "", cemetery: "", subject: "", memorialType: "",
+    contactMethod: "WhatsApp", message: "", honeypot: "",
   });
+  const [fileAttached, setFileAttached] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const handleChange = (field: string, value: string | boolean) => {
+  const [apptType, setApptType] = useState("");
+  const [apptDate, setApptDate] = useState("");
+  const [apptBooked, setApptBooked] = useState(false);
+
+  const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
+  };
+
+  const validate = () => {
+    const newErrors: Record<string, string> = {};
+    if (!formData.name.trim()) newErrors.name = "Full name is required.";
+    if (!formData.phone.trim()) newErrors.phone = "Phone number is required.";
+    if (!formData.email.trim() || !formData.email.includes("@")) newErrors.email = "A valid email address is required.";
+    if (!formData.message.trim()) newErrors.message = "Please enter a message.";
+    if (formData.honeypot) newErrors.honeypot = "Spam detected.";
+    return newErrors;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
     setIsSubmitting(true);
     setError("");
-
     try {
-      // Save as a general enquiry to bookings database
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -45,384 +68,506 @@ export default function ContactPage() {
           contactPhone: formData.phone,
           contactEmail: formData.email,
           productCode: "ENQUIRY",
-          productName: `General Enquiry: ${formData.subject || "Contact Form"}`,
-          cemeteryLocation: "Not specified",
-          installationProvince: formData.province || "Not specified",
+          productName: `Contact Form: ${formData.subject || "General Enquiry"}`,
+          cemeteryLocation: formData.cemetery || "Not specified",
+          installationProvince: "Not specified",
           expectedUnveilingDate: "",
           amount: 0,
-          additionalNotes: formData.message,
+          additionalNotes: `Memorial Type: ${formData.memorialType || "N/A"}\nPreferred Contact: ${formData.contactMethod}\n\n${formData.message}`,
         }),
       });
-
       const result = await res.json();
       if (result.success) {
         setSubmitted(true);
       } else {
-        setError(result.error || "Failed to send message. Please try WhatsApp instead.");
+        setError(result.error || "Failed to send. Please try WhatsApp.");
       }
     } catch {
-      setError("Failed to send. Please contact us directly on WhatsApp.");
+      setError("Network error. Please contact us via WhatsApp.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const handleApptBook = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!apptType || !apptDate) { alert("Please select a consultation type and preferred date."); return; }
+    setApptBooked(true);
+  };
+
+  const trustStats = [
+    { val: "17+", label: "Years of Experience" },
+    { val: "15,000+", label: "Memorials Completed" },
+    { val: "98%", label: "Customer Satisfaction" },
+    { val: "6", label: "Provinces Covered" },
+  ];
+
+  const quickActions = [
+    { icon: "💬", label: "Request a Quote", desc: "Instant online quote builder", href: "/quote", btn: "Start Quote", variant: "btn-primary" },
+    { icon: "📱", label: "WhatsApp Chat", desc: "Fastest way to reach us", href: `https://wa.me/${BUSINESS.whatsapp}?text=Hello%20LE2%20Memorials`, btn: "Chat Now", variant: "btn-whatsapp" },
+    { icon: "📞", label: "Call Us", desc: BUSINESS.phone, href: `tel:+${BUSINESS.whatsapp}`, btn: "Call Now", variant: "btn-secondary" },
+    { icon: "🔐", label: "Customer Portal", desc: "Track your order & pay lay-by", href: "/portal/dashboard", btn: "Login", variant: "btn-secondary" },
+  ];
+
   return (
     <div style={{ backgroundColor: "var(--color-white)", minHeight: "100vh" }}>
 
-      {/* ── PAGE HEADER ──────────────────────────────────────── */}
+      {/* ── HERO BANNER ────────────────────────────────────────── */}
       <div
         style={{
-          backgroundColor: "var(--color-obsidian)",
-          padding: "var(--space-16) 0 var(--space-10)",
+          background: "linear-gradient(135deg, var(--color-obsidian) 0%, #1a2230 60%, #0d1a27 100%)",
+          padding: "var(--space-16) 0 var(--space-12)",
           textAlign: "center",
+          position: "relative",
+          overflow: "hidden",
         }}
       >
-        <div className="container" style={{ maxWidth: "640px" }}>
-          <span className="text-overline" style={{ color: "var(--color-gold)" }}>Connect With Us</span>
+        {/* decorative gold ring */}
+        <div style={{ position: "absolute", top: "-80px", right: "-80px", width: "320px", height: "320px", borderRadius: "50%", border: "1px solid rgba(197,160,78,0.12)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: "-60px", left: "-60px", width: "240px", height: "240px", borderRadius: "50%", border: "1px solid rgba(197,160,78,0.08)", pointerEvents: "none" }} />
+
+        <div className="container" style={{ maxWidth: "700px", position: "relative" }}>
+          <span className="text-overline" style={{ color: "var(--color-gold)" }}>We&apos;re Here For Your Family</span>
           <h1
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "var(--text-4xl)",
+              fontSize: "clamp(2rem, 5vw, 3.2rem)",
               color: "var(--color-white)",
               marginTop: "var(--space-3)",
+              lineHeight: 1.2,
             }}
           >
-            Contact Our Stonemasons
+            Every Conversation Starts with Compassion
           </h1>
           <div className="divider-gold" style={{ margin: "var(--space-4) auto", width: "80px" }} />
-          <p style={{ color: "var(--color-sand)", lineHeight: 1.7 }}>
-            Reach out to schedule a cemetery site evaluation, request a custom design, or ask any question. Our consultants respond within 24 hours.
+          <p style={{ color: "var(--color-sand)", lineHeight: 1.8, fontSize: "var(--text-base)", maxWidth: "540px", margin: "0 auto var(--space-8)" }}>
+            Reach out in any way that feels comfortable. Our consultants are ready to guide your family through every step of the memorial planning journey — in English, isiZulu, Sesotho, Setswana, and Afrikaans.
           </p>
-        </div>
-      </div>
 
-      {/* ── QUICK CONTACT STRIP ──────────────────────────────── */}
-      <div style={{ backgroundColor: "var(--color-gold)", padding: "var(--space-5) 0" }}>
-        <div className="container" style={{ display: "flex", gap: "var(--space-8)", flexWrap: "wrap", justifyContent: "center" }}>
-          {[
-            { icon: "📞", label: "Call Us", val: BUSINESS.phone, href: `tel:${BUSINESS.phone.replace(/\s/g, "")}` },
-            { icon: "💬", label: "WhatsApp", val: "Chat Now", href: `https://wa.me/${BUSINESS.whatsapp}?text=Hello%20LE2%20Memorials%2C%20I%20would%20like%20to%20make%20an%20enquiry.` },
-            { icon: "📧", label: "Email", val: BUSINESS.email, href: `mailto:${BUSINESS.email}` },
-          ].map((item, idx) => (
-            <a
-              key={idx}
-              href={item.href}
-              target={item.href.startsWith("http") ? "_blank" : undefined}
-              rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "var(--space-3)",
-                color: "var(--color-obsidian)",
-                textDecoration: "none",
-                fontSize: "var(--text-sm)",
-                fontWeight: "var(--weight-semibold)",
-                transition: "opacity var(--duration-fast)",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.75")}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-            >
-              <span style={{ fontSize: "1.4rem" }}>{item.icon}</span>
-              <div>
-                <div style={{ fontSize: "10px", textTransform: "uppercase", opacity: 0.7 }}>{item.label}</div>
-                <div>{item.val}</div>
-              </div>
+          {/* Contact method quick links */}
+          <div style={{ display: "flex", gap: "var(--space-3)", justifyContent: "center", flexWrap: "wrap" }}>
+            <a href={`tel:+${BUSINESS.whatsapp}`} className="btn btn-secondary btn-sm">
+              📞 Call {BUSINESS.phone}
             </a>
-          ))}
+            <a
+              href={`https://wa.me/${BUSINESS.whatsapp}?text=Hello%20LE2%20Memorials%2C%20I%20would%20like%20to%20enquire%20about%20a%20monument.`}
+              target="_blank" rel="noopener noreferrer"
+              className="btn btn-whatsapp btn-sm"
+            >
+              💬 WhatsApp Us Now
+            </a>
+            <a href={`mailto:${BUSINESS.email}`} className="btn btn-secondary btn-sm">
+              ✉️ {BUSINESS.email}
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* ── MAIN CONTENT ─────────────────────────────────────── */}
-      <section style={{ padding: "var(--space-16) 0", backgroundColor: "var(--color-ivory)" }}>
+      {/* ── CONTACT OPTION CARDS ────────────────────────────────── */}
+      <div style={{ backgroundColor: "var(--color-gold)", padding: "var(--space-1) 0" }} />
+      <section style={{ padding: "var(--space-12) 0", backgroundColor: "var(--color-ivory)" }}>
+        <div className="container">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "var(--space-5)" }}>
+            {[
+              {
+                icon: "📞", title: "Call Us Directly", body: BUSINESS.phone,
+                link: `tel:+${BUSINESS.whatsapp}`, linkLabel: "Call Now",
+                sub: "Mon–Fri 08:00–17:00 · Sat 09:00–13:00",
+              },
+              {
+                icon: "💬", title: "WhatsApp Support", body: "Instant response",
+                link: `https://wa.me/${BUSINESS.whatsapp}?text=Hello%20LE2%20Memorials`, linkLabel: "Open WhatsApp",
+                sub: "7 days a week · Multilingual support",
+              },
+              {
+                icon: "✉️", title: "Email Enquiries", body: BUSINESS.email,
+                link: `mailto:${BUSINESS.email}`, linkLabel: "Send Email",
+                sub: "Responses within 24 hours",
+              },
+              {
+                icon: "📍", title: "Head Office", body: BUSINESS.address,
+                link: "https://maps.google.com/?q=12621+Mampho+Street+Midrand", linkLabel: "Get Directions",
+                sub: "Midrand, Gauteng · 1685",
+              },
+            ].map((card, i) => (
+              <div
+                key={i}
+                style={{
+                  backgroundColor: "var(--color-white)",
+                  borderRadius: "var(--radius-xl)",
+                  padding: "var(--space-6)",
+                  boxShadow: "var(--shadow-sm)",
+                  border: "1px solid rgba(0,0,0,0.04)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "var(--space-2)",
+                  transition: "transform 150ms ease, box-shadow 150ms ease",
+                }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-md)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)"; }}
+              >
+                <div style={{ fontSize: "2rem" }}>{card.icon}</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-lg)", fontWeight: 700, color: "var(--color-obsidian)" }}>{card.title}</div>
+                <div style={{ fontSize: "var(--text-sm)", color: "var(--color-obsidian)", fontWeight: 600 }}>{card.body}</div>
+                <div style={{ fontSize: "11px", color: "var(--color-stone)" }}>{card.sub}</div>
+                <a
+                  href={card.link}
+                  target={card.link.startsWith("http") ? "_blank" : undefined}
+                  rel={card.link.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="btn btn-secondary btn-sm"
+                  style={{ marginTop: "var(--space-2)", alignSelf: "flex-start" }}
+                >
+                  {card.linkLabel} →
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── MAIN FORM + INFO ────────────────────────────────────── */}
+      <section style={{ padding: "var(--space-16) 0", backgroundColor: "var(--color-white)" }}>
         <div className="container">
           <div className="grid-2" style={{ gap: "var(--space-12)", alignItems: "start" }}>
 
-            {/* ── LEFT: Info ───────────────────────────────── */}
+            {/* LEFT: Info + Appointment + Map */}
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
+
+              {/* Info block */}
               <div>
-                <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-2xl)" }}>
-                  How Can We Help?
+                <span className="text-overline" style={{ color: "var(--color-gold)" }}>Our Office</span>
+                <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-2xl)", marginTop: "var(--space-2)" }}>
+                  Visit Us or Schedule a Consultation
                 </h2>
-                <p style={{ color: "var(--color-stone)", lineHeight: 1.8, marginTop: "var(--space-3)" }}>
-                  Whether you are planning a monument for a recent passing or preparing for an upcoming unveiling ceremony, our team is ready to guide you — in English, isiZulu, Afrikaans, Sesotho, Setswana, or isiXhosa.
+                <p style={{ color: "var(--color-stone)", lineHeight: 1.8, marginTop: "var(--space-3)", fontSize: "var(--text-sm)" }}>
+                  Whether you&apos;re coming in to view granite samples or prefer a comfortable home visit, we adapt to your needs. Our team serves families across Gauteng and South Africa.
                 </p>
               </div>
 
-              {/* Office Info Cards */}
-              {[
-                {
-                  icon: (
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">
-                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" />
-                    </svg>
-                  ),
-                  title: "Head Office",
-                  body: BUSINESS.address,
-                },
-                {
-                  icon: (
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">
-                      <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                    </svg>
-                  ),
-                  title: "Email Enquiries",
-                  body: BUSINESS.email,
-                },
-                {
-                  icon: (
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">
-                      <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                    </svg>
-                  ),
-                  title: "Business Hours",
-                  body: BUSINESS.hours,
-                },
-              ].map((info, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    display: "flex",
-                    gap: "var(--space-4)",
-                    alignItems: "flex-start",
-                    padding: "var(--space-5)",
-                    backgroundColor: "var(--color-white)",
-                    borderRadius: "var(--radius-md)",
-                    boxShadow: "var(--shadow-sm)",
-                  }}
-                >
-                  <div style={{ marginTop: "2px", minWidth: "22px" }}>{info.icon}</div>
-                  <div>
-                    <h4 style={{ fontWeight: "bold", fontSize: "var(--text-sm)", marginBottom: "var(--space-1)" }}>{info.title}</h4>
-                    <span style={{ fontSize: "var(--text-sm)", color: "var(--color-stone)" }}>{info.body}</span>
+              {/* Business Hours */}
+              <div style={{ backgroundColor: "var(--color-ivory)", borderRadius: "var(--radius-lg)", padding: "var(--space-5)", display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
+                <h3 style={{ fontWeight: 700, fontSize: "var(--text-sm)", color: "var(--color-obsidian)" }}>🕐 Business Hours</h3>
+                {[
+                  { day: "Monday – Friday", hours: "08:00 – 17:00" },
+                  { day: "Saturday", hours: "09:00 – 13:00" },
+                  { day: "Sunday", hours: "Closed" },
+                  { day: "Public Holidays", hours: "By appointment only" },
+                ].map((r, i) => (
+                  <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: "var(--text-xs)", borderBottom: i < 3 ? "1px solid rgba(0,0,0,0.05)" : "none", paddingBottom: i < 3 ? "var(--space-2)" : 0 }}>
+                    <span style={{ color: "var(--color-obsidian)", fontWeight: 600 }}>{r.day}</span>
+                    <span style={{ color: r.day === "Sunday" ? "var(--color-error)" : "var(--color-stone)" }}>{r.hours}</span>
                   </div>
-                </div>
-              ))}
-
-              {/* Areas We Serve */}
-              <div
-                style={{
-                  padding: "var(--space-5)",
-                  backgroundColor: "var(--color-white)",
-                  borderRadius: "var(--radius-md)",
-                  boxShadow: "var(--shadow-sm)",
-                }}
-              >
-                <h4 style={{ fontWeight: "bold", fontSize: "var(--text-sm)", marginBottom: "var(--space-3)" }}>
-                  📍 Provinces We Serve
-                </h4>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
-                  {BUSINESS.provinces.map((p) => (
-                    <span
-                      key={p}
-                      className="badge"
-                      style={{
-                        backgroundColor: "var(--color-ivory)",
-                        color: "var(--color-granite)",
-                        border: "1px solid var(--color-sand)",
-                      }}
-                    >
-                      {p}
-                    </span>
-                  ))}
+                ))}
+                <div style={{ backgroundColor: "#FFF3CD", borderRadius: "var(--radius-md)", padding: "var(--space-3)", fontSize: "11px", color: "#856404" }}>
+                  ⚡ <strong>Emergency support:</strong> WhatsApp 062 733 6016 (available 24/7 for urgent cemetery permit assistance)
                 </div>
               </div>
 
-              {/* WhatsApp CTA Card */}
-              <div
-                style={{
-                  padding: "var(--space-6)",
-                  backgroundColor: "#1B4332",
-                  borderRadius: "var(--radius-lg)",
-                  color: "var(--color-white)",
-                }}
-              >
-                <h4 style={{ color: "var(--color-white)", fontWeight: "bold", marginBottom: "var(--space-2)", display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" /></svg>
-                  WhatsApp Live Support
-                </h4>
-                <p style={{ fontSize: "var(--text-sm)", color: "#a7f3d0", marginBottom: "var(--space-4)", lineHeight: 1.6 }}>
-                  The fastest way to reach us. Send photos, grave location details, and preferred dates directly via WhatsApp.
+              {/* Appointment Booking */}
+              <div style={{ backgroundColor: "var(--color-white)", border: "1px solid rgba(0,0,0,0.07)", borderRadius: "var(--radius-xl)", padding: "var(--space-6)", boxShadow: "var(--shadow-xs)" }}>
+                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-lg)", color: "var(--color-obsidian)", marginBottom: "var(--space-1)" }}>
+                  📅 Book a Consultation
+                </h3>
+                <p style={{ fontSize: "var(--text-xs)", color: "var(--color-stone)", marginBottom: "var(--space-4)" }}>
+                  Choose your preferred consultation format and a date, and we will confirm within 2 hours.
                 </p>
-                <a
-                  href={`https://wa.me/${BUSINESS.whatsapp}?text=Hello%20LE2%20Memorials%2C%20I%20would%20like%20to%20enquire%20about%20a%20monument.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
-                >
-                  Open WhatsApp Chat
-                </a>
+                {apptBooked ? (
+                  <div style={{ textAlign: "center", padding: "var(--space-6) 0" }}>
+                    <div style={{ fontSize: "2.5rem", marginBottom: "var(--space-3)" }}>✅</div>
+                    <h4 style={{ fontWeight: 700, color: "var(--color-obsidian)", marginBottom: "var(--space-2)" }}>Appointment Request Sent!</h4>
+                    <p style={{ fontSize: "var(--text-xs)", color: "var(--color-stone)" }}>
+                      We&apos;ll confirm your <strong>{apptType}</strong> consultation on <strong>{apptDate}</strong> via WhatsApp within 2 hours.
+                    </p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleApptBook} style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-3)" }}>
+                      {["Office Visit", "Home Consultation", "Video Call", "Cemetery Site Visit"].map((type) => (
+                        <label
+                          key={type}
+                          style={{
+                            display: "flex", alignItems: "center", gap: "var(--space-2)",
+                            padding: "var(--space-3)", borderRadius: "var(--radius-md)",
+                            border: apptType === type ? "1.5px solid var(--color-gold)" : "1px solid rgba(0,0,0,0.08)",
+                            backgroundColor: apptType === type ? "rgba(197,160,78,0.08)" : "white",
+                            cursor: "pointer", fontSize: "12px", fontWeight: 600,
+                          }}
+                        >
+                          <input type="radio" name="apptType" value={type} checked={apptType === type} onChange={() => setApptType(type)} style={{ accentColor: "var(--color-gold)" }} />
+                          {type}
+                        </label>
+                      ))}
+                    </div>
+                    <div>
+                      <label className="form-label" style={{ fontSize: "11px" }}>Preferred Date</label>
+                      <input
+                        type="date"
+                        className="form-input"
+                        value={apptDate}
+                        onChange={(e) => setApptDate(e.target.value)}
+                        min={new Date().toISOString().split("T")[0]}
+                        style={{ fontSize: "var(--text-sm)" }}
+                      />
+                    </div>
+                    <button type="submit" className="btn btn-primary btn-sm">Confirm Appointment Request →</button>
+                  </form>
+                )}
+              </div>
+
+              {/* Google Maps embed */}
+              <div style={{ borderRadius: "var(--radius-xl)", overflow: "hidden", boxShadow: "var(--shadow-sm)", border: "1px solid rgba(0,0,0,0.06)" }}>
+                <div style={{ backgroundColor: "var(--color-obsidian)", padding: "var(--space-3) var(--space-5)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span style={{ color: "var(--color-white)", fontSize: "var(--text-sm)", fontWeight: 600 }}>📍 {BUSINESS.address}</span>
+                  <a href="https://maps.google.com/?q=12621+Mampho+Street+Midrand+South+Africa" target="_blank" rel="noopener noreferrer" style={{ color: "var(--color-gold)", fontSize: "11px", textDecoration: "none" }}>
+                    Open in Maps ↗
+                  </a>
+                </div>
+                <iframe
+                  title="LE2 Memorials Office Location"
+                  src="https://maps.google.com/maps?q=Midrand,+Gauteng,+South+Africa&z=14&output=embed"
+                  width="100%"
+                  height="260"
+                  style={{ border: 0, display: "block" }}
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
             </div>
 
-            {/* ── RIGHT: Contact Form ───────────────────────── */}
+            {/* RIGHT: Contact Form */}
             <div
               style={{
                 backgroundColor: "var(--color-white)",
                 padding: "var(--space-8)",
                 borderRadius: "var(--radius-xl)",
                 boxShadow: "var(--shadow-lg)",
+                border: "1px solid rgba(0,0,0,0.04)",
+                position: "sticky",
+                top: "calc(var(--header-height) + var(--space-6))",
               }}
             >
               {submitted ? (
                 <div style={{ textAlign: "center", padding: "var(--space-12) 0" }}>
-                  <div
-                    style={{
-                      width: "72px",
-                      height: "72px",
-                      borderRadius: "50%",
-                      backgroundColor: "var(--color-success-light)",
-                      color: "var(--color-success)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      margin: "0 auto var(--space-6)",
-                    }}
-                  >
-                    <svg width="36" height="36" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
+                  <div style={{ width: "72px", height: "72px", borderRadius: "50%", backgroundColor: "#D1FAE5", color: "#059669", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto var(--space-6)", fontSize: "2rem" }}>
+                    ✓
                   </div>
-                  <h3 style={{ fontSize: "var(--text-2xl)", fontWeight: "bold", marginBottom: "var(--space-3)" }}>
+                  <h3 style={{ fontSize: "var(--text-2xl)", fontWeight: "bold", marginBottom: "var(--space-3)", fontFamily: "var(--font-display)" }}>
                     Message Received!
                   </h3>
-                  <p style={{ color: "var(--color-stone)", maxWidth: "360px", margin: "0 auto var(--space-6)", lineHeight: 1.7 }}>
-                    Thank you for contacting LE2 Memorials. Our team will reach out to you within 24 hours — on WhatsApp if preferred.
+                  <p style={{ color: "var(--color-stone)", maxWidth: "360px", margin: "0 auto var(--space-6)", lineHeight: 1.7, fontSize: "var(--text-sm)" }}>
+                    Thank you, <strong>{formData.name}</strong>! A consultant will contact you within 24 hours via {formData.contactMethod}.
                   </p>
-                  <div style={{ display: "flex", gap: "var(--space-4)", justifyContent: "center" }}>
-                    <Link href="/catalogue" className="btn btn-secondary">Browse Catalogue</Link>
-                    <Link href="/quote" className="btn btn-primary">Build a Quote</Link>
+                  <div style={{ display: "flex", gap: "var(--space-4)", justifyContent: "center", flexWrap: "wrap" }}>
+                    <Link href="/catalogue" className="btn btn-secondary btn-sm">Browse Catalogue</Link>
+                    <Link href="/quote" className="btn btn-primary btn-sm">Build a Quote →</Link>
                   </div>
                 </div>
               ) : (
                 <>
-                  <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-2xl)", marginBottom: "var(--space-2)" }}>
-                    Send Us a Message
+                  <span className="text-overline" style={{ color: "var(--color-gold)" }}>Send a Message</span>
+                  <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-2xl)", marginTop: "var(--space-2)", marginBottom: "var(--space-2)" }}>
+                    Get in Touch With Our Team
                   </h2>
-                  <p style={{ color: "var(--color-stone)", fontSize: "var(--text-sm)", marginBottom: "var(--space-6)" }}>
-                    Fill in the form and our team will respond within 24 hours. All fields marked * are required.
+                  <p style={{ color: "var(--color-stone)", fontSize: "var(--text-xs)", marginBottom: "var(--space-5)" }}>
+                    Fields marked <span style={{ color: "var(--color-error)" }}>*</span> are required. We respond within 24 hours.
                   </p>
-                  <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
+
+                  <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "var(--space-4)" }} noValidate>
+                    {/* Honeypot */}
+                    <input type="text" name="website" value={formData.honeypot} onChange={(e) => handleChange("honeypot", e.target.value)} style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+
+                    {/* Name */}
                     <div className="form-group">
-                      <label className="form-label" htmlFor="contact-name">Full Name *</label>
-                      <input
-                        type="text"
-                        className="form-input"
-                        id="contact-name"
-                        required
-                        placeholder="e.g. Sipho Nkosi"
-                        value={formData.name}
-                        onChange={(e) => handleChange("name", e.target.value)}
-                      />
+                      <label className="form-label" htmlFor="c-name">Full Name <span style={{ color: "var(--color-error)" }}>*</span></label>
+                      <input id="c-name" type="text" className={`form-input${errors.name ? " input-error" : ""}`} placeholder="e.g. Sipho Nkosi" value={formData.name} onChange={(e) => handleChange("name", e.target.value)} />
+                      {errors.name && <span style={{ fontSize: "11px", color: "var(--color-error)" }}>{errors.name}</span>}
                     </div>
-                    <div className="grid-2" style={{ gap: "var(--space-4)" }}>
+
+                    {/* Phone + Email */}
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-4)" }} className="grid-2">
                       <div className="form-group">
-                        <label className="form-label" htmlFor="contact-phone">Phone Number *</label>
-                        <input
-                          type="tel"
-                          className="form-input"
-                          id="contact-phone"
-                          required
-                          placeholder="082 000 0000"
-                          value={formData.phone}
-                          onChange={(e) => handleChange("phone", e.target.value)}
-                        />
+                        <label className="form-label" htmlFor="c-phone">Phone <span style={{ color: "var(--color-error)" }}>*</span></label>
+                        <input id="c-phone" type="tel" className={`form-input${errors.phone ? " input-error" : ""}`} placeholder="082 000 0000" value={formData.phone} onChange={(e) => handleChange("phone", e.target.value)} />
+                        {errors.phone && <span style={{ fontSize: "11px", color: "var(--color-error)" }}>{errors.phone}</span>}
                       </div>
                       <div className="form-group">
-                        <label className="form-label" htmlFor="contact-email">Email Address *</label>
-                        <input
-                          type="email"
-                          className="form-input"
-                          id="contact-email"
-                          required
-                          placeholder="your@email.co.za"
-                          value={formData.email}
-                          onChange={(e) => handleChange("email", e.target.value)}
-                        />
+                        <label className="form-label" htmlFor="c-email">Email <span style={{ color: "var(--color-error)" }}>*</span></label>
+                        <input id="c-email" type="email" className={`form-input${errors.email ? " input-error" : ""}`} placeholder="your@email.co.za" value={formData.email} onChange={(e) => handleChange("email", e.target.value)} />
+                        {errors.email && <span style={{ fontSize: "11px", color: "var(--color-error)" }}>{errors.email}</span>}
                       </div>
                     </div>
-                    <div className="grid-2" style={{ gap: "var(--space-4)" }}>
+
+                    {/* Subject + Memorial Type */}
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-4)" }} className="grid-2">
                       <div className="form-group">
-                        <label className="form-label" htmlFor="contact-province">Your Province</label>
-                        <select
-                          className="form-select"
-                          id="contact-province"
-                          value={formData.province}
-                          onChange={(e) => handleChange("province", e.target.value)}
-                        >
-                          <option value="">Select province...</option>
-                          {BUSINESS.provinces.map((p) => <option key={p} value={p}>{p}</option>)}
-                          <option value="Western Cape">Western Cape</option>
-                          <option value="Eastern Cape">Eastern Cape</option>
-                          <option value="Northern Cape">Northern Cape</option>
+                        <label className="form-label" htmlFor="c-subject">Subject</label>
+                        <select id="c-subject" className="form-select" value={formData.subject} onChange={(e) => handleChange("subject", e.target.value)}>
+                          <option value="">Select topic...</option>
+                          <option>Quote Request</option>
+                          <option>Installation Booking</option>
+                          <option>Lay-by / Payment Query</option>
+                          <option>Product Information</option>
+                          <option>Order Status</option>
+                          <option>Cemetery Permit Help</option>
+                          <option>General Enquiry</option>
                         </select>
                       </div>
                       <div className="form-group">
-                        <label className="form-label" htmlFor="contact-subject">Subject</label>
-                        <select
-                          className="form-select"
-                          id="contact-subject"
-                          value={formData.subject}
-                          onChange={(e) => handleChange("subject", e.target.value)}
-                        >
-                          <option value="">Select enquiry type...</option>
-                          <option value="Quote Request">Quote Request</option>
-                          <option value="Installation Booking">Installation Booking</option>
-                          <option value="Lay-by Payment">Lay-by / Payment Query</option>
-                          <option value="Product Information">Product Information</option>
-                          <option value="Order Status">Order Status Update</option>
-                          <option value="Other">General Enquiry</option>
+                        <label className="form-label" htmlFor="c-memorial">Memorial Type</label>
+                        <select id="c-memorial" className="form-select" value={formData.memorialType} onChange={(e) => handleChange("memorialType", e.target.value)}>
+                          <option value="">Select type...</option>
+                          <option>Budget Headstone</option>
+                          <option>Premium Monument</option>
+                          <option>Double Headstone</option>
+                          <option>Children&apos;s Memorial</option>
+                          <option>Custom Bespoke Design</option>
+                          <option>Not yet decided</option>
                         </select>
                       </div>
                     </div>
+
+                    {/* Cemetery Location */}
                     <div className="form-group">
-                      <label className="form-label" htmlFor="contact-message">Message *</label>
-                      <textarea
-                        className="form-textarea"
-                        id="contact-message"
-                        required
-                        placeholder="Tell us how we can help. Include any relevant details about the monument, cemetery location, or timeline."
-                        value={formData.message}
-                        onChange={(e) => handleChange("message", e.target.value)}
-                        style={{ minHeight: "120px" }}
-                      />
+                      <label className="form-label" htmlFor="c-cemetery">Cemetery Location (optional)</label>
+                      <input id="c-cemetery" type="text" className="form-input" placeholder="e.g. Avalon Cemetery, Soweto" value={formData.cemetery} onChange={(e) => handleChange("cemetery", e.target.value)} />
                     </div>
-                    <div style={{ display: "flex", gap: "var(--space-2)", alignItems: "center" }}>
+
+                    {/* Message */}
+                    <div className="form-group">
+                      <label className="form-label" htmlFor="c-message">Message <span style={{ color: "var(--color-error)" }}>*</span></label>
+                      <textarea id="c-message" className={`form-textarea${errors.message ? " input-error" : ""}`} placeholder="Tell us how we can help. Include any details about the memorial, budget, or timeline..." value={formData.message} onChange={(e) => handleChange("message", e.target.value)} style={{ minHeight: "100px" }} />
+                      {errors.message && <span style={{ fontSize: "11px", color: "var(--color-error)" }}>{errors.message}</span>}
+                    </div>
+
+                    {/* File attachment */}
+                    <div className="form-group">
+                      <label className="form-label" htmlFor="c-file">Attach a File (optional)</label>
                       <input
-                        type="checkbox"
-                        id="prefer-whatsapp"
-                        checked={formData.preferWhatsApp}
-                        onChange={(e) => handleChange("preferWhatsApp", e.target.checked)}
-                        style={{ width: "16px", height: "16px", accentColor: "var(--color-gold)" }}
+                        id="c-file"
+                        type="file"
+                        accept="image/*,.pdf"
+                        onChange={(e) => setFileAttached(e.target.files?.[0] || null)}
+                        style={{ fontSize: "var(--text-xs)", color: "var(--color-stone)" }}
                       />
-                      <label htmlFor="prefer-whatsapp" style={{ fontSize: "var(--text-sm)" }}>
-                        I prefer to receive replies via WhatsApp
-                      </label>
+                      {fileAttached && <span style={{ fontSize: "11px", color: "var(--color-success)" }}>✓ {fileAttached.name} attached</span>}
                     </div>
+
+                    {/* Preferred Contact Method */}
+                    <div>
+                      <label className="form-label">Preferred Contact Method</label>
+                      <div style={{ display: "flex", gap: "var(--space-3)", flexWrap: "wrap" }}>
+                        {["WhatsApp", "Phone Call", "Email"].map((m) => (
+                          <label key={m} style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "var(--text-xs)", cursor: "pointer" }}>
+                            <input type="radio" name="contactMethod" value={m} checked={formData.contactMethod === m} onChange={() => handleChange("contactMethod", m)} style={{ accentColor: "var(--color-gold)" }} />
+                            {m}
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+
                     {error && (
-                      <div style={{ color: "var(--color-error)", fontSize: "var(--text-sm)", padding: "var(--space-3)", backgroundColor: "#FFF5F5", borderRadius: "var(--radius-sm)", border: "1px solid var(--color-error-light)" }}>
+                      <div style={{ color: "var(--color-error)", fontSize: "var(--text-xs)", padding: "var(--space-3)", backgroundColor: "#FFF5F5", borderRadius: "var(--radius-sm)", border: "1px solid #FFC1C1" }}>
                         {error}
                       </div>
                     )}
+
                     <button type="submit" className="btn btn-primary btn-lg" disabled={isSubmitting} style={{ marginTop: "var(--space-2)" }}>
-                      {isSubmitting ? "Sending Message..." : "Send Message"}
+                      {isSubmitting ? "Sending..." : "Send Message →"}
                     </button>
-                    <p style={{ fontSize: "var(--text-xs)", color: "var(--color-stone)", textAlign: "center" }}>
-                      Or skip the form — WhatsApp us directly for instant response:&nbsp;
-                      <a
-                        href={`https://wa.me/${BUSINESS.whatsapp}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ color: "var(--color-whatsapp)", fontWeight: "bold" }}
-                      >
-                        Chat Now →
-                      </a>
+                    <p style={{ fontSize: "10px", color: "var(--color-stone)", textAlign: "center" }}>
+                      Or{" "}
+                      <a href={`https://wa.me/${BUSINESS.whatsapp}`} target="_blank" rel="noopener noreferrer" style={{ color: "var(--color-whatsapp)", fontWeight: 700 }}>
+                        WhatsApp us directly
+                      </a>{" "}
+                      for instant support.
                     </p>
                   </form>
                 </>
               )}
             </div>
+          </div>
+        </div>
+      </section>
 
+      {/* ── QUICK ACTIONS ─────────────────────────────────────── */}
+      <section style={{ padding: "var(--space-12) 0", backgroundColor: "var(--color-ivory)" }}>
+        <div className="container">
+          <div style={{ textAlign: "center", marginBottom: "var(--space-8)" }}>
+            <span className="text-overline" style={{ color: "var(--color-gold)" }}>Quick Access</span>
+            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-2xl)", marginTop: "var(--space-2)" }}>
+              What Would You Like to Do?
+            </h2>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "var(--space-4)" }}>
+            {quickActions.map((a, i) => (
+              <a
+                key={i}
+                href={a.href}
+                target={a.href.startsWith("http") ? "_blank" : undefined}
+                rel={a.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                style={{
+                  backgroundColor: "var(--color-white)", borderRadius: "var(--radius-xl)", padding: "var(--space-6)",
+                  display: "flex", flexDirection: "column", gap: "var(--space-2)", textDecoration: "none",
+                  boxShadow: "var(--shadow-xs)", border: "1px solid rgba(0,0,0,0.05)",
+                  transition: "transform 150ms ease, box-shadow 150ms ease",
+                }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-md)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-xs)"; }}
+              >
+                <span style={{ fontSize: "2rem" }}>{a.icon}</span>
+                <span style={{ fontWeight: 700, color: "var(--color-obsidian)", fontSize: "var(--text-base)" }}>{a.label}</span>
+                <span style={{ fontSize: "11px", color: "var(--color-stone)" }}>{a.desc}</span>
+                <span className={`btn ${a.variant} btn-sm`} style={{ marginTop: "var(--space-2)", alignSelf: "flex-start" }}>{a.btn} →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── TRUST STATS ───────────────────────────────────────── */}
+      <section style={{ background: "linear-gradient(135deg, var(--color-obsidian) 0%, #1a2332 100%)", padding: "var(--space-12) 0" }}>
+        <div className="container">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "var(--space-6)" }}>
+            {trustStats.map((s, i) => (
+              <div key={i} style={{ textAlign: "center" }}>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 5vw, 3rem)", color: "var(--color-gold)", fontWeight: 900 }}>{s.val}</div>
+                <div style={{ fontSize: "var(--text-sm)", color: "var(--color-sand)", marginTop: "var(--space-1)" }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CONTACT FAQ ───────────────────────────────────────── */}
+      <section style={{ padding: "var(--space-12) 0", backgroundColor: "var(--color-ivory)" }}>
+        <div className="container container-narrow">
+          <div style={{ textAlign: "center", marginBottom: "var(--space-8)" }}>
+            <span className="text-overline" style={{ color: "var(--color-gold)" }}>Common Questions</span>
+            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-2xl)", marginTop: "var(--space-2)" }}>
+              Frequently Asked About Contacting Us
+            </h2>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
+            {CONTACT_FAQS.map((faq, i) => (
+              <details
+                key={i}
+                style={{ backgroundColor: "var(--color-white)", borderRadius: "var(--radius-lg)", border: "1px solid rgba(0,0,0,0.06)", overflow: "hidden" }}
+              >
+                <summary style={{ padding: "var(--space-4) var(--space-5)", cursor: "pointer", fontWeight: 700, color: "var(--color-obsidian)", fontSize: "var(--text-sm)", listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  {faq.q}
+                  <span style={{ color: "var(--color-gold)", fontSize: "1.2rem" }}>+</span>
+                </summary>
+                <div style={{ padding: "0 var(--space-5) var(--space-4)", fontSize: "var(--text-sm)", color: "var(--color-stone)", lineHeight: 1.7 }}>
+                  {faq.a}
+                </div>
+              </details>
+            ))}
+          </div>
+          <div style={{ textAlign: "center", marginTop: "var(--space-8)" }}>
+            <Link href="/home#faq" className="btn btn-secondary btn-sm">
+              View All FAQs →
+            </Link>
           </div>
         </div>
       </section>

@@ -39,7 +39,6 @@ export default function Header() {
     { name: "Home", path: "/home" },
     { name: "About", path: "/about" },
     { name: "Catalogue", path: "/catalogue" },
-    { name: "FAQ", path: "/faq" },
     { name: "Portal", path: "/portal/dashboard" },
     { name: "Contact", path: "/contact" },
   ];

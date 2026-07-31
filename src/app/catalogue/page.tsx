@@ -363,22 +363,23 @@ function ProductCard({
               {product.price.toLocaleString("en-ZA")}
             </span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "var(--space-2)" }}>
+          <div className="product-card-btn-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-2)" }}>
             <Link
               href={`/catalogue/${product.slug}`}
               className="btn btn-secondary btn-sm"
-              style={{ justifyContent: "center", fontSize: "11px", letterSpacing: "0.08em" }}
+              style={{ justifyContent: "center", fontSize: "11px", letterSpacing: "0.08em", minHeight: "40px", alignItems: "center" }}
             >
               View Details
             </Link>
             <Link
               href={`/quote?product=${product.code}`}
               className="btn btn-primary btn-sm"
-              style={{ justifyContent: "center", fontSize: "11px", letterSpacing: "0.08em" }}
+              style={{ justifyContent: "center", fontSize: "11px", letterSpacing: "0.08em", minHeight: "40px", alignItems: "center" }}
             >
               Quote
             </Link>
           </div>
+
         </div>
       </div>
     </article>
@@ -547,14 +548,36 @@ function CatalogueContent() {
     <>
       <style>{`
         @keyframes spin { to { transform: rotate(360deg); } }
-        @media (max-width: 768px) {
+        
+        .cat-products-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: var(--space-5);
+        }
+        @media (max-width: 639px) {
           .cat-layout { grid-template-columns: 1fr !important; }
           .cat-sidebar { display: none !important; }
           .qv-grid { grid-template-columns: 1fr !important; }
+          .cat-products-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
+          .product-card-btn-row { grid-template-columns: 1fr 1fr !important; }
         }
-        @media (max-width: 500px) {
-          .cat-products-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+        @media (min-width: 640px) and (max-width: 767px) {
+          .cat-layout { grid-template-columns: 1fr !important; }
+          .cat-sidebar { display: none !important; }
+          .cat-products-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; }
         }
+        @media (min-width: 768px) and (max-width: 1023px) {
+          .cat-layout { grid-template-columns: 1fr !important; }
+          .cat-sidebar { display: none !important; }
+          .cat-products-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 20px !important; }
+        }
+        @media (min-width: 1024px) and (max-width: 1399px) {
+          .cat-products-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 24px !important; }
+        }
+        @media (min-width: 1400px) {
+          .cat-products-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 24px !important; }
+        }
+
         .chip-scroll { scrollbar-width: none; }
         .chip-scroll::-webkit-scrollbar { display: none; }
         .cat-filter-drawer {
@@ -598,6 +621,44 @@ function CatalogueContent() {
         .category-chip.active {
           background: var(--color-gold); border-color: var(--color-gold);
           color: white; box-shadow: var(--shadow-gold);
+        }
+        /* ── Category chip bar: mobile responsive ───────────────────────── */
+        .chip-bar-inner {
+          display: flex;
+          gap: 8px;
+          padding: 12px 0;
+          overflow-x: auto;
+          align-items: center;
+          flex-wrap: nowrap;
+        }
+        @media (max-width: 639px) {
+          .chip-bar-inner {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            overflow-x: visible;
+            gap: 8px;
+            padding: 10px 0;
+          }
+          .category-chip {
+            padding: 7px 8px;
+            font-size: 11px;
+            gap: 4px;
+            justify-content: center;
+            white-space: normal;
+            text-align: center;
+            line-height: 1.2;
+          }
+          .category-chip .chip-count { display: none; }
+        }
+        @media (min-width: 640px) and (max-width: 900px) {
+          .chip-bar-inner {
+            flex-wrap: wrap;
+            overflow-x: visible;
+          }
+          .category-chip {
+            padding: 7px 12px;
+            font-size: 12px;
+          }
         }
       `}</style>
 
@@ -675,7 +736,7 @@ function CatalogueContent() {
         {/* Category Chips Bar */}
         <div style={{ backgroundColor: "var(--color-white)", borderBottom: "1px solid rgba(0,0,0,0.07)", position: "sticky", top: "var(--header-height)", zIndex: 100, boxShadow: "var(--shadow-xs)" }}>
           <div className="container" style={{ maxWidth: "1280px" }}>
-            <div className="chip-scroll" style={{ display: "flex", gap: "var(--space-2)", padding: "var(--space-3) 0", overflowX: "auto", alignItems: "center" }}>
+            <div className="chip-bar-inner chip-scroll">
               {CATEGORIES.map((cat) => {
                 const count = cat.id === "all"
                   ? products.length
@@ -695,7 +756,7 @@ function CatalogueContent() {
                   >
                     <span>{cat.icon}</span>
                     <span>{cat.label}</span>
-                    <span style={{ fontSize: "11px", opacity: 0.7, fontWeight: 400 }}>({count})</span>
+                    <span className="chip-count" style={{ fontSize: "11px", opacity: 0.7, fontWeight: 400 }}>({count})</span>
                   </button>
                 );
               })}
