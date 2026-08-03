@@ -4,6 +4,7 @@ import ClientLayoutWrapper from "@/components/layout/ClientLayoutWrapper";
 import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://le2memorials.co.za"),
   title: "LE2 Memorials | Premium Tombstones & Monuments South Africa",
   description:
     "Experience world-class craftsmanship with LE2 Memorials. Discover our Budget & Premium tombstone ranges. Request custom engraving and instant online quotes.",
@@ -16,11 +17,15 @@ export const metadata: Metadata = {
     "custom memorials",
     "deluxe headstones South Africa"
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "LE2 Memorials | Premium Tombstones & Monuments South Africa",
     description:
       "Crafted in granite. Built to last generations. Discover budget and luxury ranges of custom tombstones with professional installation.",
     type: "website",
+    url: "https://le2memorials.co.za",
     locale: "en_ZA",
     siteName: "LE2 Memorials",
   },

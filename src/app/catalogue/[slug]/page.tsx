@@ -60,7 +60,7 @@ export default function ProductDetailPage() {
         
         {/* Breadcrumbs */}
         <nav style={{ marginBottom: "var(--space-8)", fontSize: "var(--text-sm)", color: "var(--color-stone)" }}>
-          <Link href="/home">Home</Link>
+          <Link href="/">Home</Link>
           <span style={{ margin: "0 var(--space-2)" }}>/</span>
           <Link href="/catalogue">Catalogue</Link>
           <span style={{ margin: "0 var(--space-2)" }}>/</span>

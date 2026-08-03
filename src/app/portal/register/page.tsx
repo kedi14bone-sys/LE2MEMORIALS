@@ -53,7 +53,7 @@ export default function CustomerRegisterPage() {
       }}
     >
       <div style={{ marginBottom: "2rem", textAlign: "center" }}>
-        <Link href="/home" style={{ textDecoration: "none" }}>
+        <Link href="/" style={{ textDecoration: "none" }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "0.75rem" }}>
             <span
               style={{

@@ -840,7 +840,7 @@ function QuoteBuilderContent() {
               </div>
 
               <div style={{ display: "flex", gap: "var(--space-4)" }}>
-                <Link href="/home" className="btn btn-secondary">
+                <Link href="/" className="btn btn-secondary">
                   Back to Home
                 </Link>
                 <Link href="/portal/dashboard" className="btn btn-primary">

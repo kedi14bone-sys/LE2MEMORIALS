@@ -1,737 +1,658 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import Image from "next/image";
+import { products } from "@/data/products";
+import InteractiveFaq from "@/components/ui/InteractiveFaq";
 
-// Target date: August 1, 2026 00:00:00 SAST (GMT+2)
-const TARGET_DATE = new Date("2026-08-01T00:00:00+02:00");
+export default function Home() {
+  // Hero slider state
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const heroSlides = [
+    {
+      image: "/images/PREMIUM/43k/43k(1).png",
+      title: "Honoring Legacies with Dignity & Precision",
+      subtitle: "South Africa's Premium Manufacturer of Handcrafted Granite Monuments",
+    },
+    {
+      image: "/images/PREMIUM/92k/92k(1).png",
+      title: "Exquisite Craftsmanship, Timeless Beauty",
+      subtitle: "Our Executive Range monuments are designed to tell a unique story for eternity.",
+    },
+    {
+      image: "/images/BUDGET/13k/13k(1).png",
+      title: "Dignified Memorials for Every Family",
+      subtitle: "Browse our Budget Range tombstones — high quality polished granite at affordable prices.",
+    },
+    {
+      image: "/images/PREMIUM/50k/50k(1).png",
+      title: "Premium Monuments. Installed with Care.",
+      subtitle: "From R6,000 to R92,000 — we have a monument for every family and every budget.",
+    },
+  ];
 
-export default function WelcomePage() {
-  const [visible, setVisible] = useState(false);
-
-  // Countdown state
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-    isExpired: false,
-  });
-
-  // Form state
-  const [formData, setFormData] = useState({
-    fullName: "",
-    phone: "",
-    email: "",
-    subject: "",
-    message: "",
-    honeypot: "",
-  });
-
-  const [formState, setFormState] = useState({
-    status: "idle",
-    errorMsg: "",
-  });
-
-  // Trigger entrance animations
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 80);
-    return () => clearTimeout(timer);
-  }, []);
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [heroSlides.length]);
 
-  // Countdown logic
-  useEffect(() => {
-    const calculateTime = () => {
-      const difference = TARGET_DATE.getTime() - Date.now();
+  // Testimonials state
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const testimonials = [
+    {
+      quote: "LE2 Memorials handled my late father's tombstone with absolute care and respect. The Zimbabwe Black granite has a brilliant shine and the engraving was perfectly detailed in gold leaf. Thank you so much for the exceptional installation.",
+      author: "Nomvula Khumalo",
+      location: "Soweto, Johannesburg",
+      rating: 5,
+    },
+    {
+      quote: "I was worried about ordering from overseas, but their WhatsApp support made it so easy. They sent photos of the headstone during manufacture and after installation in Nelspruit. Highly recommended for their professional remote service.",
+      author: "David Botha",
+      location: "London, UK (Family in Mpumalanga)",
+      rating: 5,
+    },
+    {
+      quote: "Their lay-by payment option was a lifesaver. We were able to pay off the monument over 6 months with zero interest. The installation team was punctual and respectful at the cemetery. God bless LE2.",
+      author: "Lerato Mokoena",
+      location: "Bloemfontein, Free State",
+      rating: 5,
+    },
+  ];
 
-      if (difference <= 0) {
-        setTimeLeft((prev) => ({ ...prev, isExpired: true }));
-        return true;
-      }
 
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((difference / 1000 / 60) % 60);
-      const seconds = Math.floor((difference / 1000) % 60);
 
-      setTimeLeft({
-        days,
-        hours,
-        minutes,
-        seconds,
-        isExpired: false,
-      });
-      return false;
-    };
-
-    const expired = calculateTime();
-    if (expired) return;
-
-    const interval = setInterval(() => {
-      calculateTime();
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  // Form submission handler
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (formData.honeypot) {
-      setFormState({
-        status: "error",
-        errorMsg: "Spam submission detected.",
-      });
-      return;
-    }
-
-    if (formData.fullName.trim().length < 2) {
-      setFormState({ status: "error", errorMsg: "Name must be at least 2 characters long." });
-      return;
-    }
-    if (formData.phone.trim().length < 9) {
-      setFormState({ status: "error", errorMsg: "Please enter a valid phone number." });
-      return;
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email.trim())) {
-      setFormState({ status: "error", errorMsg: "Please enter a valid email address." });
-      return;
-    }
-    if (!formData.subject) {
-      setFormState({ status: "error", errorMsg: "Please select a subject." });
-      return;
-    }
-    if (formData.message.trim().length < 5) {
-      setFormState({ status: "error", errorMsg: "Message must be at least 5 characters long." });
-      return;
-    }
-
-    setFormState({ status: "loading", errorMsg: "" });
-
-    try {
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const result = await response.json();
-
-      if (response.ok && result.success) {
-        setFormState({ status: "success", errorMsg: "" });
-        setFormData({
-          fullName: "",
-          phone: "",
-          email: "",
-          subject: "",
-          message: "",
-          honeypot: "",
-        });
-      } else {
-        setFormState({
-          status: "error",
-          errorMsg: result.error || "Something went wrong. Please try again.",
-        });
-      }
-    } catch (err) {
-      setFormState({
-        status: "error",
-        errorMsg: "Failed to connect to the server. Please check your network connection.",
-      });
-    }
-  };
-
-  const handleInputChange = (field: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-  };
+  // Filter products for homepage previews
+  const budgetProducts = products.filter((p) => p.range === "budget").slice(0, 3);
+  const premiumProducts = products.filter((p) => p.range === "premium").slice(0, 3);
 
   return (
-    <>
-      <style>{`
-        @keyframes le2-float-1 {
-          0%, 100% { transform: translate(0, 0) rotate(0deg); }
-          33%       { transform: translate(12px, -18px) rotate(3deg); }
-          66%       { transform: translate(-8px, 10px) rotate(-2deg); }
-        }
-        @keyframes le2-float-2 {
-          0%, 100% { transform: translate(0, 0) rotate(0deg); }
-          40%       { transform: translate(-14px, 12px) rotate(-4deg); }
-          70%       { transform: translate(10px, -8px) rotate(2deg); }
-        }
-        @keyframes le2-float-3 {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          50%       { transform: translate(6px, -14px) scale(1.06); }
-        }
-        @keyframes le2-shimmer {
-          0%   { background-position: -200% center; }
-          100% { background-position: 200% center; }
-        }
-        @keyframes le2-pulse-ring {
-          0%   { transform: scale(1); opacity: 0.6; }
-          70%  { transform: scale(1.35); opacity: 0; }
-          100% { transform: scale(1.35); opacity: 0; }
-        }
-
-        .le2-glass-card {
-          background: rgba(255, 255, 255, 0.035);
-          backdrop-filter: blur(24px) saturate(130%);
-          -webkit-backdrop-filter: blur(24px) saturate(130%);
-          border: 1px solid rgba(184, 150, 46, 0.2);
-          border-radius: 24px;
-          box-shadow:
-            0 8px 40px rgba(0, 0, 0, 0.55),
-            0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-            0 1px 0 rgba(255, 255, 255, 0.08) inset;
-        }
-
-        .le2-gold-shimmer {
-          background: linear-gradient(
-            90deg,
-            #c9a84c 0%,
-            #f0d98a 35%,
-            #d4af5a 55%,
-            #c9a84c 100%
-          );
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          animation: le2-shimmer 4.5s linear infinite;
-        }
-
-        .le2-orb {
-          position: absolute;
-          border-radius: 50%;
-          filter: blur(80px);
-          pointer-events: none;
-        }
-
-        .le2-form-input {
-          width: 100%;
-          background: rgba(255, 255, 255, 0.02);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          border-radius: 8px;
-          padding: 0.75rem 1rem;
-          color: #ffffff;
-          outline: none;
-          transition: all 0.3s ease;
-        }
-
-        .le2-form-input:focus {
-          border-color: #B8962E;
-          background: rgba(255, 255, 255, 0.04);
-          box-shadow: 0 0 0 3px rgba(184, 150, 46, 0.15);
-        }
-
-        .le2-submit-btn {
-          width: 100%;
-          background: linear-gradient(90deg, #8A6F1E, #D4AF5A);
-          border: none;
-          border-radius: 8px;
-          padding: 0.85rem;
-          color: #ffffff;
-          font-weight: 600;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          box-shadow: 0 4px 12px rgba(184, 150, 46, 0.2);
-        }
-
-        .le2-submit-btn:hover:not(:disabled) {
-          transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(184, 150, 46, 0.35);
-          background: linear-gradient(90deg, #B8962E, #f0d98a);
-        }
-
-        .le2-submit-btn:active:not(:disabled) {
-          transform: translateY(0);
-        }
-
-        .le2-submit-btn:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
-      `}</style>
-
-      {/* Root Container */}
-      <div
+    <div style={{ position: "relative" }}>
+      {/* 1. HERO SLIDER */}
+      <section
         style={{
           position: "relative",
-          minHeight: "100vh",
-          width: "100%",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          backgroundColor: "#111010",
+          height: "calc(100vh - var(--header-height))",
+          minHeight: "550px",
           overflow: "hidden",
-          fontFamily: "var(--font-body)",
+          backgroundColor: "var(--color-obsidian)",
         }}
       >
-        {/* Gradient mesh background */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184,150,46,0.09) 0%, transparent 70%), " +
-              "radial-gradient(ellipse 60% 50% at 85% 85%, rgba(184,150,46,0.06) 0%, transparent 55%), " +
-              "radial-gradient(ellipse 45% 40% at 15% 65%, rgba(255,255,255,0.02) 0%, transparent 50%)",
-            zIndex: 0,
-          }}
-        />
-
-        {/* Floating ambient orbs */}
-        <div
-          className="le2-orb"
-          style={{
-            width: 520,
-            height: 520,
-            top: "-18%",
-            left: "-12%",
-            background: "rgba(184,150,46,0.07)",
-            animation: "le2-float-1 16s ease-in-out infinite",
-            zIndex: 0,
-          }}
-        />
-        <div
-          className="le2-orb"
-          style={{
-            width: 400,
-            height: 400,
-            bottom: "30%",
-            right: "-10%",
-            background: "rgba(184,150,46,0.055)",
-            animation: "le2-float-2 20s ease-in-out infinite",
-            zIndex: 0,
-          }}
-        />
-
-        {/* Decor corner lines */}
-        {[
-          { top: 28, left: 28, transform: "rotate(0deg)" },
-          { top: 28, right: 28, transform: "rotate(90deg)" },
-        ].map((pos, i) => (
+        {heroSlides.map((slide, index) => (
           <div
-            key={i}
+            key={index}
             style={{
               position: "absolute",
-              ...pos,
-              width: 44,
-              height: 44,
-              borderTop: "1.5px solid rgba(184,150,46,0.28)",
-              borderLeft: "1.5px solid rgba(184,150,46,0.28)",
+              inset: 0,
+              opacity: index === currentSlide ? 1 : 0,
+              visibility: index === currentSlide ? "visible" : "hidden",
+              transition: "opacity 1.5s var(--ease-in-out), visibility 1.5s var(--ease-in-out)",
               zIndex: 1,
-              opacity: visible ? 1 : 0,
-              transition: `opacity 1s ease ${0.9 + i * 0.12}s`,
-            }}
-          />
-        ))}
-
-        {/* Main Content Area */}
-        <main
-          style={{
-            position: "relative",
-            zIndex: 10,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            textAlign: "center",
-            padding: "clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem) clamp(6rem, 12vw, 8rem) clamp(1.5rem, 5vw, 3rem)",
-            maxWidth: 800,
-            width: "100%",
-          }}
-        >
-          {/* Overline Label */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.75rem",
-              marginBottom: "2.5rem",
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(16px)",
-              transition: "opacity 0.85s ease 0.1s, transform 0.85s ease 0.1s",
             }}
           >
-            <span style={{ display: "block", width: 40, height: 1, background: "linear-gradient(90deg, transparent, var(--color-gold))" }} />
-            <span style={{ fontSize: "0.62rem", fontWeight: 600, letterSpacing: "0.28em", textTransform: "uppercase", color: "var(--color-gold)" }}>
-              Est. 2026 &nbsp;·&nbsp; South Africa
-            </span>
-            <span style={{ display: "block", width: 40, height: 1, background: "linear-gradient(90deg, var(--color-gold), transparent)" }} />
-          </div>
-
-          {/* Logo Glassmorphism Card */}
-          <div
-            className="le2-glass-card"
-            style={{
-              position: "relative",
-              padding: "clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 8vw, 5rem)",
-              marginBottom: "3rem",
-              opacity: visible ? 1 : 0,
-              transform: visible ? "scale(1)" : "scale(0.86)",
-              transition: "opacity 1s cubic-bezier(0.16,1,0.3,1) 0.25s, transform 1s cubic-bezier(0.16,1,0.3,1) 0.25s",
-              boxShadow: "0 10px 45px rgba(0,0,0,0.6), 0 0 30px rgba(244, 160, 26, 0.15)",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                borderRadius: 24,
-                border: "1px solid rgba(244,160,26,0.25)",
-                animation: "le2-pulse-ring 3.2s ease-out infinite",
-                pointerEvents: "none",
-              }}
-            />
-            <Image
-              src="/Logo/Le2 Logo 2.png"
-              alt="LE2 Memorials"
-              width={360}
-              height={135}
-              style={{
-                objectFit: "contain",
-                width: "clamp(220px, 45vw, 360px)",
-                height: "auto",
-                filter: "drop-shadow(0 4px 24px rgba(244,160,26,0.25))",
-              }}
-              priority
-            />
-          </div>
-
-          {/* Main Heading */}
-          <h1
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(2.2rem, 6vw, 3.8rem)",
-              fontWeight: 600,
-              lineHeight: 1.12,
-              letterSpacing: "-0.01em",
-              color: "var(--color-white)",
-              marginBottom: "1rem",
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(24px)",
-              transition: "opacity 0.9s ease 0.48s, transform 0.9s ease 0.48s",
-            }}
-          >
-            Honouring Lives, <br />
-            <em className="le2-gold-shimmer">Preserving Memories</em>
-          </h1>
-
-          {/* Supporting paragraph */}
-          <p
-            style={{
-              color: "var(--color-sand)",
-              fontSize: "clamp(0.9rem, 1.8vw, 1.05rem)",
-              lineHeight: 1.8,
-              maxWidth: 580,
-              margin: "0 auto 2.5rem auto",
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(18px)",
-              transition: "opacity 0.9s ease 0.65s, transform 0.9s ease 0.65s",
-            }}
-          >
-            LE2 Memorials provides quality tombstones, memorials, and compassionate service to families across South Africa. We help celebrate and preserve the legacy of your loved ones with timeless craftsmanship.
-          </p>
-
-          {/* Countdown Grid or Live Status */}
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 500,
-              margin: "0 auto 3.5rem auto",
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.9s ease 0.75s, transform 0.9s ease 0.75s",
-            }}
-          >
-            {timeLeft.isExpired ? (
+            {/* Background image with luxury charcoal overlay */}
+            <div style={{ position: "relative", width: "100%", height: "100%" }}>
+              <Image
+                src={slide.image}
+                alt={slide.title}
+                fill
+                priority={index === 0}
+                style={{ objectFit: "cover", opacity: 0.45 }}
+              />
               <div
                 style={{
-                  padding: "1.25rem 2rem",
-                  background: "rgba(184, 150, 46, 0.08)",
-                  border: "1px solid var(--color-gold)",
-                  borderRadius: "12px",
-                  boxShadow: "0 4px 20px rgba(184, 150, 46, 0.15)",
+                  position: "absolute",
+                  inset: 0,
+                  background: "linear-gradient(to top, rgba(26,26,26,0.9) 10%, rgba(26,26,26,0.3) 100%)",
                 }}
+              />
+            </div>
+
+            {/* Slider Content */}
+            <div
+              className="container"
+              style={{
+                position: "absolute",
+                top: "50%",
+                left: "0",
+                right: "0",
+                transform: "translateY(-50%)",
+                zIndex: 2,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: "var(--space-6)",
+              }}
+            >
+              <span className="text-overline animate-fade-in-down">Premium Stonemasonry</span>
+              <h1
+                style={{
+                  color: "var(--color-white)",
+                  maxWidth: "800px",
+                  lineHeight: "1.1",
+                  fontFamily: "var(--font-display)",
+                }}
+                className="animate-fade-in-up"
               >
+                {slide.title}
+              </h1>
+              <p
+                style={{
+                  color: "var(--color-sand)",
+                  fontSize: "var(--text-lg)",
+                  maxWidth: "600px",
+                  lineHeight: "1.6",
+                }}
+                className="animate-fade-in-up delay-1"
+              >
+                {slide.subtitle}
+              </p>
+              <div
+                style={{ display: "flex", gap: "var(--space-4)", marginTop: "var(--space-2)" }}
+                className="animate-fade-in-up delay-2"
+              >
+                {/* <Link href="/catalogue" className="btn btn-primary btn-lg">
+                  Browse Catalogue
+                </Link> */}
+                <Link href="/quote" className="btn btn-white btn-lg btn-secondary" style={{ border: "2px solid var(--color-white)" }}>
+                  Request Quotation
+                </Link>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {/* Slide Indicator Dots */}
+        {/* <div
+          style={{
+            position: "absolute",
+            bottom: "var(--space-8)",
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 10,
+            display: "flex",
+            gap: "var(--space-3)",
+          }}
+        >
+          {heroSlides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              aria-label={`Go to slide ${index + 1}`}
+              style={{
+                width: "12px",
+                height: "12px",
+                borderRadius: "var(--radius-full)",
+                border: "none",
+                backgroundColor: index === currentSlide ? "var(--color-gold)" : "rgba(255,255,255,0.3)",
+                cursor: "pointer",
+                transition: "background-color var(--duration-normal)",
+              }}
+            />
+          ))}
+        </div>*/}
+      </section>
+
+      {/* 2. VALUE PROPOSITION STATS */}
+      {/*<section
+        style={{
+          backgroundColor: "var(--color-ivory)",
+          borderBottom: "1px solid rgba(0,0,0,0.05)",
+          padding: "var(--space-8) 0",
+        }}
+      >
+        <div className="container">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: "var(--space-8)",
+              textAlign: "center",
+            }}
+          >
+            {[
+              { label: "Years of Craftsmanship", val: "15+" },
+              { label: "Memorials Installed", val: "5,000+" },
+              { label: "Granite Structural Warranty", val: "Up to 30 Years" },
+              { label: "Lay-by Available", val: "0% Interest" },
+            ].map((stat, i) => (
+              <div key={i} style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)" }}>
                 <span
                   style={{
                     fontFamily: "var(--font-display)",
-                    fontSize: "clamp(1.2rem, 3.5vw, 1.6rem)",
-                    fontWeight: 600,
-                    letterSpacing: "0.05em",
-                    color: "var(--color-gold-light)",
-                    textTransform: "uppercase",
+                    fontSize: "var(--text-3xl)",
+                    fontWeight: "var(--weight-bold)",
+                    color: "var(--color-gold)",
                   }}
                 >
-                  Our website is now live.
+                  {stat.val}
                 </span>
-              </div>
-            ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                 <span
                   style={{
-                    fontSize: "0.75rem",
-                    letterSpacing: "0.15em",
+                    fontFamily: "var(--font-body)",
+                    fontSize: "var(--text-xs)",
+                    fontWeight: "var(--weight-semibold)",
+                    color: "var(--color-charcoal)",
                     textTransform: "uppercase",
-                    color: "var(--color-stone)",
-                    fontWeight: 600,
-                    marginBottom: "0.25rem",
+                    letterSpacing: "var(--tracking-wide)",
                   }}
                 >
-                  Website Launch Countdown
+                  {stat.label}
                 </span>
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(60px, 1fr))",
-                    gap: "clamp(0.25rem, 2vw, 0.75rem)",
-                  }}
-                >
-                  {[
-                    { label: "Days", value: timeLeft.days },
-                    { label: "Hours", value: timeLeft.hours },
-                    { label: "Minutes", value: timeLeft.minutes },
-                    { label: "Seconds", value: timeLeft.seconds },
-                  ].map((item, index) => (
-                    <div
-                      key={index}
-                      style={{
-                        backgroundColor: "rgba(255, 255, 255, 0.02)",
-                        border: "1px solid rgba(184, 150, 46, 0.25)",
-                        borderRadius: "12px",
-                        padding: "0.75rem 0.25rem",
-                        boxShadow: "inset 0 0 10px rgba(184, 150, 46, 0.05)",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                      }}
-                    >
-                      <div
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: "clamp(1.5rem, 3.5vw, 2.2rem)",
-                          fontWeight: "bold",
-                          color: "var(--color-gold-light)",
-                          lineHeight: 1,
-                        }}
-                      >
-                        {String(item.value).padStart(2, "0")}
-                      </div>
-                      <div
-                        style={{
-                          fontSize: "9px",
-                          color: "var(--color-sand)",
-                          textTransform: "uppercase",
-                          letterSpacing: "1px",
-                          marginTop: "0.35rem",
-                          fontWeight: 500,
-                        }}
-                      >
-                        {item.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
-            )}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. BUDGET RANGE PREVIEW */}
+      <section className="section bg-white">
+        <div className="container">
+          <div className="section-header">
+            <span className="text-overline">Dignified &amp; Affordable</span>
+            <h2>Budget Monument Range</h2>
+            <div className="divider-gold" />
+            <p>Our Budget Range offers beautiful, robust grey and dark polished granite headstones, fully installed with premium lettering at prices designed to meet every family&apos;s budget.</p>
           </div>
 
-          {/* Enquiry Form */}
-          <div
-            style={{
-              backgroundColor: "rgba(255, 255, 255, 0.02)",
-              border: "1px solid rgba(255, 255, 255, 0.06)",
-              borderRadius: "24px",
-              padding: "clamp(1.5rem, 5vw, 2.5rem)",
-              maxWidth: 600,
-              width: "100%",
-              margin: "0 auto",
-              textAlign: "left",
-              boxShadow: "0 20px 50px rgba(0,0,0,0.4)",
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(24px)",
-              transition: "opacity 0.9s ease 0.85s, transform 0.9s ease 0.85s",
-            }}
-          >
-            <h3
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-2xl)",
-                color: "var(--color-white)",
-                marginBottom: "0.5rem",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.05)",
-                paddingBottom: "0.75rem",
-              }}
-            >
-              Leave a Message / Enquiry
-            </h3>
-            <p style={{ color: "var(--color-sand)", fontSize: "var(--text-sm)", marginBottom: "1.5rem" }}>
-              Need help or have questions? Get in touch with our team directly.
-            </p>
-
-            {formState.status === "success" ? (
-              <div
-                style={{
-                  backgroundColor: "rgba(45, 106, 79, 0.1)",
-                  border: "1px solid var(--color-success)",
-                  borderRadius: "12px",
-                  padding: "2rem",
-                  textAlign: "center",
-                }}
-              >
-                <svg width="48" height="48" fill="none" stroke="var(--color-success)" strokeWidth="2" viewBox="0 0 24 24" style={{ margin: "0 auto 1rem auto" }}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <h4 style={{ color: "var(--color-white)", marginBottom: "0.5rem", fontWeight: 600 }}>Enquiry Sent Successfully</h4>
-                <p style={{ color: "var(--color-sand)", fontSize: "var(--text-sm)", margin: 0, lineHeight: 1.5 }}>
-                  Thank you for contacting LE2 Memorials. We will get back to you as soon as possible.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                {/* Honeypot Spam Protection */}
-                <div style={{ display: "none" }}>
-                  <input
-                    type="text"
-                    name="honeypot"
-                    value={formData.honeypot}
-                    onChange={(e) => handleInputChange("honeypot", e.target.value)}
-                    tabIndex={-1}
-                    autoComplete="off"
+          <div className="grid-3">
+            {budgetProducts.map((product) => (
+              <div key={product.id} className="card card-interactive">
+                <div style={{ position: "relative", height: "240px", width: "100%" }}>
+                  <Image
+                    src={product.images[0]}
+                    alt={product.name}
+                    fill
+                    style={{ objectFit: "cover" }}
                   />
-                </div>
-
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-                    <label htmlFor="welcome-name" style={{ color: "var(--color-sand)", fontSize: "0.8rem", fontWeight: 500 }}>Full Name *</label>
-                    <input
-                      type="text"
-                      id="welcome-name"
-                      required
-                      placeholder="e.g. Sipho Nkosi"
-                      className="le2-form-input"
-                      value={formData.fullName}
-                      onChange={(e) => handleInputChange("fullName", e.target.value)}
-                    />
-                  </div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-                    <label htmlFor="welcome-phone" style={{ color: "var(--color-sand)", fontSize: "0.8rem", fontWeight: 500 }}>Phone Number *</label>
-                    <input
-                      type="tel"
-                      id="welcome-phone"
-                      required
-                      placeholder="e.g. 062 733 6016"
-                      className="le2-form-input"
-                      value={formData.phone}
-                      onChange={(e) => handleInputChange("phone", e.target.value)}
-                    />
-                  </div>
-                </div>
-
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-                    <label htmlFor="welcome-email" style={{ color: "var(--color-sand)", fontSize: "0.8rem", fontWeight: 500 }}>Email Address *</label>
-                    <input
-                      type="email"
-                      id="welcome-email"
-                      required
-                      placeholder="e.g. name@example.com"
-                      className="le2-form-input"
-                      value={formData.email}
-                      onChange={(e) => handleInputChange("email", e.target.value)}
-                    />
-                  </div>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-                    <label htmlFor="welcome-subject" style={{ color: "var(--color-sand)", fontSize: "0.8rem", fontWeight: 500 }}>Subject *</label>
-                    <select
-                      id="welcome-subject"
-                      required
-                      className="le2-form-input"
-                      value={formData.subject}
-                      onChange={(e) => handleInputChange("subject", e.target.value)}
-                      style={{ color: formData.subject ? "#ffffff" : "#a1a1aa" }}
-                    >
-                      <option value="" disabled style={{ color: "rgba(255,255,255,0.4)" }}>Select a subject...</option>
-                      <option value="Tombstone Quote Request" style={{ color: "#000000" }}>Tombstone Quote Request</option>
-                      <option value="Lay-by Plan Enquiry" style={{ color: "#000000" }}>Lay-by Plan Enquiry</option>
-                      <option value="Cemetery Installation Query" style={{ color: "#000000" }}>Cemetery Installation Query</option>
-                      <option value="Other / General Enquiry" style={{ color: "#000000" }}>Other / General Enquiry</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-                  <label htmlFor="welcome-message" style={{ color: "var(--color-sand)", fontSize: "0.8rem", fontWeight: 500 }}>Message *</label>
-                  <textarea
-                    id="welcome-message"
-                    required
-                    placeholder="How can we help you? Let us know the details..."
-                    className="le2-form-input"
-                    value={formData.message}
-                    onChange={(e) => handleInputChange("message", e.target.value)}
-                    style={{ minHeight: "110px", resize: "vertical" }}
-                  />
-                </div>
-
-                {formState.status === "error" && (
                   <div
                     style={{
-                      color: "var(--color-error)",
-                      fontSize: "var(--text-sm)",
-                      padding: "0.75rem",
-                      backgroundColor: "rgba(139, 26, 26, 0.1)",
-                      border: "1px solid var(--color-error)",
-                      borderRadius: "8px",
+                      position: "absolute",
+                      top: "var(--space-3)",
+                      right: "var(--space-3)",
                     }}
                   >
-                    {formState.errorMsg}
+                    <span className="badge badge-budget">Budget Range</span>
                   </div>
-                )}
-
-                <button
-                  type="submit"
-                  className="le2-submit-btn"
-                  disabled={formState.status === "loading"}
-                >
-                  {formState.status === "loading" ? "Sending Enquiry..." : "Send Enquiry"}
-                </button>
-              </form>
-            )}
+                </div>
+                <div className="card-body">
+                  <span className="text-caption">{product.code}</span>
+                  <h3 className="card-title" style={{ fontSize: "var(--text-lg)" }}>{product.name}</h3>
+                  <p style={{ fontSize: "var(--text-sm)", color: "var(--color-stone)", marginBottom: "var(--space-4)" }}>
+                    {product.description}
+                  </p>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      borderTop: "1px solid var(--color-ivory)",
+                      paddingTop: "var(--space-4)",
+                    }}
+                  >
+                    <div>
+                      <div className="card-price-from">Price fully installed</div>
+                      <div className="card-price"><span className="currency-symbol">R</span> {product.price.toLocaleString("en-ZA")}</div>
+                    </div>
+                    <Link href={`/catalogue/${product.slug}`} className="btn btn-secondary btn-sm">
+                      View Details
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-        </main>
 
-        {/* Footer */}
-        <footer
-          style={{
-            position: "relative",
-            width: "100%",
-            zIndex: 10,
-            padding: "1.5rem clamp(1.5rem, 5vw, 3rem)",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "0.75rem",
-            borderTop: "1px solid rgba(255,255,255,0.04)",
-            fontSize: "0.7rem",
-            color: "var(--color-stone)",
-            backgroundColor: "#0d0c0c",
-            opacity: visible ? 1 : 0,
-            transition: "opacity 1s ease 1.1s",
-          }}
-        >
-          <span>
-            &copy; 2026 LE2 Memorials (Pty) Ltd. &nbsp;&middot;&nbsp; Phone: 062 733 6016 &nbsp;&middot;&nbsp; Email: info@le2memorials.co.za
-          </span>
-          <span>
-            Website designed and developed by <a href="https://www.awaitsi.co.za" target="_blank" rel="noopener noreferrer" style={{ color: "var(--color-gold)", textDecoration: "none" }}>Awaitsi</a> &nbsp;&middot;&nbsp; Contact: <a href="tel:0655443979" style={{ color: "inherit", textDecoration: "none" }}>065 544 3979</a>
-          </span>
-        </footer>
-      </div>
-    </>
+          <div style={{ textAlign: "center", marginTop: "var(--space-10)" }}>
+            <Link href="/catalogue?range=budget" className="btn btn-secondary">
+              View Entire Budget Catalogue
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PREMIUM RANGE PREVIEW */}
+      <section className="section bg-ivory granite-texture">
+        <div className="container" style={{ position: "relative", zIndex: 1 }}>
+          <div className="section-header">
+            <span className="text-overline">Artistic &amp; Prestigious</span>
+            <h2>Premium Monument Range</h2>
+            <div className="divider-gold" />
+            <p>Crafted from world-renowned deep Zimbabwe Black and Capricorn Gold granite, our Executive Range tombstones feature architectural columns, grand bases, and custom stonemason detail.</p>
+          </div>
+
+          <div className="grid-3">
+            {premiumProducts.map((product) => (
+              <div key={product.id} className="card card-interactive">
+                <div style={{ position: "relative", height: "240px", width: "100%" }}>
+                  <Image
+                    src={product.images[0]}
+                    alt={product.name}
+                    fill
+                    style={{ objectFit: "cover" }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: "var(--space-3)",
+                      right: "var(--space-3)",
+                    }}
+                  >
+                    <span className="badge badge-premium">Premium Range</span>
+                  </div>
+                </div>
+                <div className="card-body">
+                  <span className="text-caption">{product.code}</span>
+                  <h3 className="card-title" style={{ fontSize: "var(--text-lg)" }}>{product.name}</h3>
+                  <p style={{ fontSize: "var(--text-sm)", color: "var(--color-stone)", marginBottom: "var(--space-4)" }}>
+                    {product.description}
+                  </p>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      borderTop: "1px solid var(--color-ivory)",
+                      paddingTop: "var(--space-4)",
+                    }}
+                  >
+                    <div>
+                      <div className="card-price-from">Price fully installed</div>
+                      <div className="card-price"><span className="currency-symbol">R</span> {product.price.toLocaleString("en-ZA")}</div>
+                    </div>
+                    <Link href={`/catalogue/${product.slug}`} className="btn btn-secondary btn-sm">
+                      View Details
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ textAlign: "center", marginTop: "var(--space-10)" }}>
+            <Link href="/catalogue?range=premium" className="btn btn-primary">
+              Explore Executive Range
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. WHY CHOOSE LE2 MEMORIALS */}
+      <section className="section bg-white">
+        <div className="container">
+          <div className="section-header">
+            <span className="text-overline">Trust &amp; Excellence</span>
+            <h2>Why Choose LE2 Memorials</h2>
+            <div className="divider-gold" />
+            <p>We are a dedicated local stonemasonry firm combining luxury design standards with flexible client terms.</p>
+          </div>
+
+          <div className="grid-3" style={{ gap: "var(--space-10)" }}>
+            {[
+              {
+                title: "100% Genuine Granite",
+                desc: "We work strictly with premium grade Rustenburg Grey and Zimbabwe Black granite. No concrete mixes, artificial fills, or aggregate blends.",
+                icon: (
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">
+                    <rect width="18" height="18" x="3" y="3" rx="2" />
+                    <path d="M21 9H3M21 15H3M12 3v18" />
+                  </svg>
+                ),
+              },
+              {
+                title: "Professional Installation",
+                desc: "Our trained municipal installation teams carry out standard cemetery leveling, concrete setting, and structural anchoring securely.",
+                icon: (
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg>
+                ),
+              },
+              {
+                title: "Interest-Free Lay-by",
+                desc: "Purchase and lock in the material price today, then pay off the balance over 3 to 9 months with zero interest fees or hidden costs.",
+                icon: (
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                ),
+              },
+              {
+                title: "Structural Warranties",
+                desc: "Every headstone structure carries a formal guarantee covering granite cracks, lettering degradation, and foundation alignment stability.",
+                icon: (
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                ),
+              },
+              {
+                title: "Secure Payment Partners",
+                desc: "We support major local South African merchant partners including PayFast, Ozow instant bank EFT, Yoco, and safe manual banking.",
+                icon: (
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">
+                    <rect width="20" height="14" x="2" y="5" rx="2" />
+                    <line x1="2" x2="22" y1="10" y2="10" />
+                  </svg>
+                ),
+              },
+              {
+                title: "Compassionate Support",
+                desc: "Our bilingual consultants speak English, isiZulu, Afrikaans, Sesotho, Setswana, and isiXhosa to guide you through grave permits and layout designs.",
+                icon: (
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" strokeWidth="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                ),
+              },
+            ].map((prop, index) => (
+              <div
+                key={index}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: "var(--space-4)",
+                  padding: "var(--space-6)",
+                  borderRadius: "var(--radius-lg)",
+                  backgroundColor: "var(--color-ivory)",
+                }}
+              >
+                {prop.icon}
+                <h3 style={{ fontSize: "var(--text-lg)", fontWeight: "var(--weight-semibold)" }}>{prop.title}</h3>
+                <p style={{ fontSize: "var(--text-sm)", color: "var(--color-stone)", lineHeight: "1.6" }}>{prop.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. TESTIMONIALS CAROUSEL */}
+      <section className="section bg-charcoal">
+        <div className="container">
+          <div className="section-header">
+            <span className="text-overline" style={{ color: "var(--color-gold)" }}>Client Testimonials</span>
+            <h2 style={{ color: "var(--color-white)" }}>Words of Appreciation</h2>
+            <div className="divider-gold" />
+          </div>
+
+          <div
+            style={{
+              maxWidth: "800px",
+              margin: "0 auto",
+              textAlign: "center",
+              position: "relative",
+              padding: "0 var(--space-8)",
+            }}
+          >
+            <span style={{ fontSize: "64px", fontFamily: "var(--font-display)", color: "var(--color-gold)", lineHeight: 0, display: "block", marginBottom: "var(--space-2)" }}>&ldquo;</span>
+            <p
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "var(--text-xl)",
+                fontStyle: "italic",
+                lineHeight: "1.6",
+                color: "var(--color-white)",
+                marginBottom: "var(--space-6)",
+                marginLeft: "auto",
+                marginRight: "auto",
+              }}
+            >
+              {testimonials[activeTestimonial].quote}
+            </p>
+            <h4 style={{ color: "var(--color-white)", fontSize: "var(--text-md)", fontWeight: "var(--weight-semibold)" }}>
+              {testimonials[activeTestimonial].author}
+            </h4>
+            <span style={{ fontSize: "var(--text-xs)", color: "var(--color-sand)", textTransform: "uppercase", letterSpacing: "var(--tracking-wide)" }}>
+              {testimonials[activeTestimonial].location}
+            </span>
+
+            {/* Stars */}
+            <div style={{ display: "flex", justifyContent: "center", gap: "4px", marginTop: "var(--space-3)" }}>
+              {Array.from({ length: testimonials[activeTestimonial].rating }).map((_, i) => (
+                <svg key={i} width="16" height="16" fill="var(--color-gold)" viewBox="0 0 24 24">
+                  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+              ))}
+            </div>
+
+            {/* Controls */}
+            <div style={{ display: "flex", justifyContent: "center", gap: "var(--space-3)", marginTop: "var(--space-8)" }}>
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActiveTestimonial(index)}
+                  aria-label={`Testimonial ${index + 1}`}
+                  style={{
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "var(--radius-full)",
+                    border: "none",
+                    backgroundColor: index === activeTestimonial ? "var(--color-gold)" : "rgba(255,255,255,0.2)",
+                    cursor: "pointer",
+                    transition: "background-color var(--duration-normal)",
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FAQ SECTION — INTERACTIVE */}
+      <section className="section bg-white" id="faq">
+        <div className="container">
+          <div className="section-header">
+            <span className="text-overline">Information Centre</span>
+            <h2>Frequently Asked Questions</h2>
+            <div className="divider-gold" />
+            <p>Search or browse by category — get instant answers about lay-by plans, granite materials, cemetery permits, and installations.</p>
+          </div>
+          <InteractiveFaq limit={6} />
+        </div>
+      </section>
+
+      {/* 8. CONTACT & LOCATION SECTION */}
+      <section className="section bg-ivory" style={{ borderTop: "1px solid rgba(0,0,0,0.05)" }}>
+        <div className="container">
+          <div className="section-header">
+            <span className="text-overline">Get In Touch</span>
+            <h2>Request a Call Back</h2>
+            <div className="divider-gold" />
+            <p>Fill out our short form below and a stonemason consultant will contact you within 24 hours to discuss options and quotation estimates.</p>
+          </div>
+
+          <div className="grid-2" style={{ alignItems: "center" }}>
+            {/* Contact Form */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert("Thank you! Your call-back request has been submitted. A consultant will contact you shortly.");
+              }}
+              style={{
+                backgroundColor: "var(--color-white)",
+                padding: "var(--space-8)",
+                borderRadius: "var(--radius-lg)",
+                boxShadow: "var(--shadow-md)",
+                display: "flex",
+                flexDirection: "column",
+                gap: "var(--space-4)",
+              }}
+            >
+              <div className="form-group">
+                <label className="form-label" htmlFor="client-name">Your Full Name</label>
+                <input className="form-input" type="text" id="client-name" placeholder="e.g. Thabo Molefe" required />
+              </div>
+              <div className="grid-2" style={{ gap: "var(--space-4)" }}>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="client-phone">Phone Number</label>
+                  <input className="form-input" type="tel" id="client-phone" placeholder="e.g. 062 733 6016" required />
+                </div>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="client-email">Email Address (Optional)</label>
+                  <input className="form-input" type="email" id="client-email" placeholder="e.g. name@example.com" />
+                </div>
+              </div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="monument-interest">Tombstone Range Interest</label>
+                <select className="form-select" id="monument-interest" required defaultValue="budget">
+                  <option value="budget">Budget Monument Range (From R6,500)</option>
+                  <option value="premium">Premium Monument Range (From R24,500)</option>
+                  <option value="custom">Fully Bespoke Custom Design</option>
+                </select>
+              </div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="client-message">Additional Notes or Cemetery Location</label>
+                <textarea className="form-textarea" id="client-message" placeholder="Include any details such as preferred granite colour, or target budget..."></textarea>
+              </div>
+              <button type="submit" className="btn btn-primary btn-lg" style={{ marginTop: "var(--space-2)" }}>
+                Submit Enquiry
+              </button>
+            </form>
+
+            {/* Support info card */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-2xl)" }}>
+                Start a Conversation on WhatsApp
+              </h3>
+              <p style={{ color: "var(--color-stone)", lineHeight: "1.6" }}>
+                Need immediate help or want to send us layout drawings? Click the button below to connect with our WhatsApp support line instantly. You can speak to us in English, isiZulu, Afrikaans, Sesotho, Setswana, or isiXhosa.
+              </p>
+              <div>
+                <a
+                  href="https://wa.me/27627336016"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-whatsapp btn-lg"
+                  style={{ gap: "var(--space-3)" }}
+                >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style={{ verticalAlign: "middle" }}>
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.79-11.727c.121-.2.43-.321.833-.523.403-.201 2.383-1.176 2.748-1.309.363-.133.628-.201.896.201.268.403 1.04 1.309 1.275 1.579.235.269.47.299.873.099.403-.201 1.7-.627 3.238-1.999 1.196-1.067 2.004-2.385 2.239-2.787.236-.403.025-.62-.176-.821-.18-.18-.403-.47-.604-.705-.201-.235-.269-.403-.403-.672-.135-.269-.068-.503-.034-.705.034-.201.268-.974.369-1.21.097-.234.196-.203.268-.203h.206c.201 0 .528.074.805.378.277.301 1.057 1.033 1.157 1.233.1.201.1.378.05.503-.05.125-.378.301-.806.705-.428.403-.705.672-1.007.973.197.39.73 1.48 1.575 2.23 1.096.974 2.02 1.274 2.306 1.408.286.134.504.099.689-.101.185-.2.806-.939.991-1.26.185-.322.37-.269.622-.168.252.1.1.369.302.47 1.513.755 2.504 1.251 2.756 1.352.252.1.42.151.756.151s1.395-.067 1.831-.269c.437-.201 2.756-1.125 3.143-2.215.387-1.09.387-2.02.269-2.216z" />
+                  </svg>
+                  Chat with a Stonemason
+                </a>
+              </div>
+
+              {/* Business highlights cards */}
+              <div
+                style={{
+                  borderLeft: "4px solid var(--color-gold)",
+                  paddingLeft: "var(--space-4)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "2px",
+                }}
+              >
+                <span style={{ fontSize: "var(--text-sm)", fontWeight: "var(--weight-semibold)", color: "var(--color-obsidian)" }}>Office Hours:</span>
+                <span style={{ fontSize: "var(--text-sm)", color: "var(--color-stone)" }}>Monday – Friday: 08:00 – 17:00 | Saturday: 08:00 – 13:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

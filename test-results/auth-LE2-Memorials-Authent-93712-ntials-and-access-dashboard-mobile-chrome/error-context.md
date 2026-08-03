@@ -25,82 +25,81 @@ Call log:
 
 ```yaml
 - generic [active] [ref=e1]:
-  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]
-  - alert [ref=e11]
-  - generic [ref=e13]:
-    - generic [ref=e14]:
-      - generic [ref=e15]:
+  - alert [ref=e2]
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
         - text: LE2 Memorials
-        - heading "Admin Operations Centre" [level=1] [ref=e16]
-        - paragraph [ref=e17]: Manage quotations, production progress, lay-by payments, and cemetery documents.
-      - generic [ref=e18]:
-        - button "⬇ Export Data" [ref=e19] [cursor=pointer]
-        - button "🔐 Logout" [ref=e20] [cursor=pointer]
-    - generic [ref=e21]:
-      - button "📊 Overview" [ref=e22] [cursor=pointer]:
+        - heading "Admin Operations Centre" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Manage quotations, production progress, lay-by payments, and cemetery documents.
+      - generic [ref=e9]:
+        - button "⬇ Export Data" [ref=e10] [cursor=pointer]
+        - button "🔐 Logout" [ref=e11] [cursor=pointer]
+    - generic [ref=e12]:
+      - button "📊 Overview" [ref=e13] [cursor=pointer]:
         - generic: 📊
         - text: Overview
-      - button "📋 Quotes & Orders" [ref=e23] [cursor=pointer]:
+      - button "📋 Quotes & Orders" [ref=e14] [cursor=pointer]:
         - generic: 📋
         - text: Quotes & Orders
-      - button "🔨 Production" [ref=e24] [cursor=pointer]:
+      - button "🔨 Production" [ref=e15] [cursor=pointer]:
         - generic: 🔨
         - text: Production
-      - button "💳 Payments & Lay-by" [ref=e25] [cursor=pointer]:
+      - button "💳 Payments & Lay-by" [ref=e16] [cursor=pointer]:
         - generic: 💳
         - text: Payments & Lay-by
-      - button "📄 Documents" [ref=e26] [cursor=pointer]:
+      - button "📄 Documents" [ref=e17] [cursor=pointer]:
         - generic: 📄
         - text: Documents
-      - button "🪨 Catalogue" [ref=e27] [cursor=pointer]:
+      - button "🪨 Catalogue" [ref=e18] [cursor=pointer]:
         - generic: 🪨
         - text: Catalogue
-      - button "📈 Reports" [ref=e28] [cursor=pointer]:
+      - button "📈 Reports" [ref=e19] [cursor=pointer]:
         - generic: 📈
         - text: Reports
-    - generic [ref=e29]:
-      - generic [ref=e30]:
-        - generic [ref=e31]:
-          - generic [ref=e32]: Month-to-Date Revenue
-          - generic [ref=e33]: 💰
-        - generic [ref=e34]: R 0
+    - generic [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - generic [ref=e23]: Month-to-Date Revenue
+          - generic [ref=e24]: 💰
+        - generic [ref=e25]: R 0
         - text: 0 total orders
-      - generic [ref=e35]:
-        - generic [ref=e36]:
-          - generic [ref=e37]: Active Quotes
-          - generic [ref=e38]: 📋
-        - generic [ref=e39]: "0"
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - generic [ref=e28]: Active Quotes
+          - generic [ref=e29]: 📋
+        - generic [ref=e30]: "0"
         - text: 0 pending review
-      - generic [ref=e40]:
-        - generic [ref=e41]:
-          - generic [ref=e42]: In Production
-          - generic [ref=e43]: 🔨
-        - generic [ref=e44]: "0"
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - generic [ref=e33]: In Production
+          - generic [ref=e34]: 🔨
+        - generic [ref=e35]: "0"
         - text: Active workshop jobs
-      - generic [ref=e45]:
-        - generic [ref=e46]:
-          - generic [ref=e47]: Scheduled Installs
-          - generic [ref=e48]: 📅
-        - generic [ref=e49]: "0"
+      - generic [ref=e36]:
+        - generic [ref=e37]:
+          - generic [ref=e38]: Scheduled Installs
+          - generic [ref=e39]: 📅
+        - generic [ref=e40]: "0"
         - text: Upcoming installations
-    - generic [ref=e50]:
-      - button "📋 Quotes & Orders" [ref=e51] [cursor=pointer]:
-        - generic [ref=e52]: 📋
+    - generic [ref=e41]:
+      - button "📋 Quotes & Orders" [ref=e42] [cursor=pointer]:
+        - generic [ref=e43]: 📋
         - text: Quotes & Orders
-      - button "🔨 Production" [ref=e53] [cursor=pointer]:
-        - generic [ref=e54]: 🔨
+      - button "🔨 Production" [ref=e44] [cursor=pointer]:
+        - generic [ref=e45]: 🔨
         - text: Production
-      - button "💳 Payments & Lay-by" [ref=e55] [cursor=pointer]:
-        - generic [ref=e56]: 💳
+      - button "💳 Payments & Lay-by" [ref=e46] [cursor=pointer]:
+        - generic [ref=e47]: 💳
         - text: Payments & Lay-by
-      - button "📄 Documents" [ref=e57] [cursor=pointer]:
-        - generic [ref=e58]: 📄
+      - button "📄 Documents" [ref=e48] [cursor=pointer]:
+        - generic [ref=e49]: 📄
         - text: Documents
-      - button "🪨 Catalogue" [ref=e59] [cursor=pointer]:
-        - generic [ref=e60]: 🪨
+      - button "🪨 Catalogue" [ref=e50] [cursor=pointer]:
+        - generic [ref=e51]: 🪨
         - text: Catalogue
-      - button "📈 Reports" [ref=e61] [cursor=pointer]:
-        - generic [ref=e62]: 📈
+      - button "📈 Reports" [ref=e52] [cursor=pointer]:
+        - generic [ref=e53]: 📈
         - text: Reports
 ```
 

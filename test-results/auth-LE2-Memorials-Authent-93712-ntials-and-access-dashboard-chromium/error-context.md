@@ -12,14 +12,95 @@
 # Error details
 
 ```
-Test timeout of 30000ms exceeded.
-```
+Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Quotes & Orders' }) resolved to 2 elements:
+    1) <button>…</button> aka getByText('📋 Quotes & Orders')
+    2) <button>…</button> aka getByText('📋Quotes & Orders')
 
-```
-Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
 Call log:
-  - navigating to "http://localhost:3000/admin/login", waiting until "load"
+  - waiting for getByRole('button', { name: 'Quotes & Orders' })
 
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - alert [ref=e2]
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - text: LE2 Memorials
+        - heading "Admin Operations Centre" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Manage quotations, production progress, lay-by payments, and cemetery documents.
+      - generic [ref=e9]:
+        - button "⬇ Export Data" [ref=e10] [cursor=pointer]
+        - button "🔐 Logout" [ref=e11] [cursor=pointer]
+    - generic [ref=e12]:
+      - button "📊 Overview" [ref=e13] [cursor=pointer]:
+        - generic [ref=e14]: 📊
+        - text: Overview
+      - button "📋 Quotes & Orders" [ref=e15] [cursor=pointer]:
+        - generic [ref=e16]: 📋
+        - text: Quotes & Orders
+      - button "🔨 Production" [ref=e17] [cursor=pointer]:
+        - generic [ref=e18]: 🔨
+        - text: Production
+      - button "💳 Payments & Lay-by" [ref=e19] [cursor=pointer]:
+        - generic [ref=e20]: 💳
+        - text: Payments & Lay-by
+      - button "📄 Documents" [ref=e21] [cursor=pointer]:
+        - generic [ref=e22]: 📄
+        - text: Documents
+      - button "🪨 Catalogue" [ref=e23] [cursor=pointer]:
+        - generic [ref=e24]: 🪨
+        - text: Catalogue
+      - button "📈 Reports" [ref=e25] [cursor=pointer]:
+        - generic [ref=e26]: 📈
+        - text: Reports
+    - generic [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - generic [ref=e30]: Month-to-Date Revenue
+          - generic [ref=e31]: 💰
+        - generic [ref=e32]: R 0
+        - text: 0 total orders
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e35]: Active Quotes
+          - generic [ref=e36]: 📋
+        - generic [ref=e37]: "0"
+        - text: 0 pending review
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]: In Production
+          - generic [ref=e41]: 🔨
+        - generic [ref=e42]: "0"
+        - text: Active workshop jobs
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e45]: Scheduled Installs
+          - generic [ref=e46]: 📅
+        - generic [ref=e47]: "0"
+        - text: Upcoming installations
+    - generic [ref=e48]:
+      - button "📋 Quotes & Orders" [ref=e49] [cursor=pointer]:
+        - generic [ref=e50]: 📋
+        - text: Quotes & Orders
+      - button "🔨 Production" [ref=e51] [cursor=pointer]:
+        - generic [ref=e52]: 🔨
+        - text: Production
+      - button "💳 Payments & Lay-by" [ref=e53] [cursor=pointer]:
+        - generic [ref=e54]: 💳
+        - text: Payments & Lay-by
+      - button "📄 Documents" [ref=e55] [cursor=pointer]:
+        - generic [ref=e56]: 📄
+        - text: Documents
+      - button "🪨 Catalogue" [ref=e57] [cursor=pointer]:
+        - generic [ref=e58]: 🪨
+        - text: Catalogue
+      - button "📈 Reports" [ref=e59] [cursor=pointer]:
+        - generic [ref=e60]: 📈
+        - text: Reports
 ```
 
 # Test source
@@ -110,8 +191,7 @@ Call log:
   83  |     });
   84  | 
   85  |     test("should authenticate successfully with official admin credentials and access dashboard", async ({ page }) => {
-> 86  |       await page.goto("/admin/login");
-      |                  ^ Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+  86  |       await page.goto("/admin/login");
   87  |       await page.locator("#autofill-admin-btn").click();
   88  |       await expect(page.locator("#admin-email")).toHaveValue("admin@le2memorials.co.za");
   89  |       await expect(page.locator("#admin-password")).toHaveValue("Admin@123");
@@ -121,7 +201,8 @@ Call log:
   93  |       await expect(page.locator("h1")).toContainText("Admin Operations Centre");
   94  | 
   95  |       // Test tab switching
-  96  |       await page.getByRole("button", { name: "Quotes & Orders" }).click();
+> 96  |       await page.getByRole("button", { name: "Quotes & Orders" }).click();
+      |                                                                   ^ Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Quotes & Orders' }) resolved to 2 elements:
   97  |       await page.getByRole("button", { name: "Production" }).click();
   98  |       await page.getByRole("button", { name: "Payments & Lay-by" }).click();
   99  | 

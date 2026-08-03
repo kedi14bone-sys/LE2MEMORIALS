@@ -291,7 +291,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
       <nav className={`portal-sidebar ${sidebarOpen ? "open" : ""}`} aria-label="Portal navigation">
         {/* Logo / Brand */}
         <div style={{ padding: "22px 20px 18px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-          <Link href="/home" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
+          <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
             <div style={{
               width: "36px", height: "36px", borderRadius: "10px",
               background: "linear-gradient(135deg, #f4a01a, #cc7d00)",
@@ -361,7 +361,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
 
         {/* Back to site */}
         <div style={{ padding: "14px 10px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-          <Link href="/home" style={{
+          <Link href="/" style={{
             display: "flex", alignItems: "center", gap: "10px",
             padding: "9px 16px", borderRadius: "10px",
             color: "rgba(255,255,255,0.35)", textDecoration: "none",

@@ -565,7 +565,7 @@ export default function ContactPage() {
             ))}
           </div>
           <div style={{ textAlign: "center", marginTop: "var(--space-8)" }}>
-            <Link href="/home#faq" className="btn btn-secondary btn-sm">
+            <Link href="/#faq" className="btn btn-secondary btn-sm">
               View All FAQs →
             </Link>
           </div>

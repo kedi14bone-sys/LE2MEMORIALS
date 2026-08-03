@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 const PUBLIC_ROUTES = [
-  { path: "/home", title: "LE2 Memorials" },
+  { path: "/", title: "LE2 Memorials" },
   { path: "/catalogue", title: "Catalogue" },
   { path: "/about", title: "About" },
   { path: "/faq", title: "FAQ" },
@@ -42,8 +42,15 @@ test.describe("LE2 Memorials Full Site Production QA Audit", () => {
     expect(consoleErrors).toHaveLength(0);
   });
 
+  test("should verify /home redirects permanently to /", async ({ page }) => {
+    const response = await page.goto("/home");
+    // After redirect, should be at root
+    await expect(page).toHaveURL("/");
+    expect(response?.status()).toBe(200);
+  });
+
   test("should verify header & footer navigation links operate properly", async ({ page }) => {
-    await page.goto("/home");
+    await page.goto("/");
 
     // Click Catalogue in header
     await page.getByRole("link", { name: "Catalogue" }).first().click();
@@ -54,7 +61,7 @@ test.describe("LE2 Memorials Full Site Production QA Audit", () => {
     await expect(page).toHaveURL(/\/contact/);
 
     // Click Instant Quote CTA
-    await page.goto("/home");
+    await page.goto("/");
     const quoteBtn = page.getByRole("link", { name: /Quote/i }).first();
     if (await quoteBtn.isVisible()) {
       await quoteBtn.click();
@@ -79,7 +86,7 @@ test.describe("LE2 Memorials Full Site Production QA Audit", () => {
 
   test("should verify Mobile Responsiveness", async ({ page, isMobile }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("/home");
+    await page.goto("/");
 
     // Header logo should remain visible on mobile
     await expect(page.locator("header")).toBeVisible();

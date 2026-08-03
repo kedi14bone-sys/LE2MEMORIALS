@@ -36,7 +36,7 @@ export default function Header() {
   }, [pathname]);
 
   const navLinks = [
-    { name: "Home", path: "/home" },
+    { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Catalogue", path: "/catalogue" },
     { name: "Portal", path: "/portal/dashboard" },
@@ -81,7 +81,7 @@ export default function Header() {
         >
           {/* Logo with circle icon */}
           <Link
-            href="/home"
+            href="/"
             style={{
               display: "flex",
               alignItems: "center",
@@ -120,8 +120,9 @@ export default function Header() {
           >
             {navLinks.map((link) => {
               const isActive =
-                pathname === link.path ||
-                (link.path !== "/" && pathname.startsWith(link.path));
+                link.path === "/"
+                  ? pathname === "/"
+                  : pathname === link.path || pathname.startsWith(link.path);
               return (
                 <Link
                   key={link.path}
@@ -312,8 +313,9 @@ export default function Header() {
           >
             {navLinks.map((link) => {
               const isActive =
-                pathname === link.path ||
-                (link.path !== "/" && pathname.startsWith(link.path));
+                link.path === "/"
+                  ? pathname === "/"
+                  : pathname === link.path || pathname.startsWith(link.path);
               return (
                 <Link
                   key={link.path}
