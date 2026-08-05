@@ -146,7 +146,7 @@ export default function ContactPage() {
 
           {/* Contact method quick links */}
           <div style={{ display: "flex", gap: "var(--space-3)", justifyContent: "center", flexWrap: "wrap" }}>
-            <a href={`tel:+${BUSINESS.whatsapp}`} className="btn btn-secondary btn-sm">
+            <a href={`tel:+${BUSINESS.whatsapp}`} className="btn btn-outline-gold btn-sm">
               📞 Call {BUSINESS.phone}
             </a>
             <a
@@ -156,7 +156,7 @@ export default function ContactPage() {
             >
               💬 WhatsApp Us Now
             </a>
-            <a href={`mailto:${BUSINESS.email}`} className="btn btn-secondary btn-sm">
+            <a href={`mailto:${BUSINESS.email}`} className="btn btn-outline-gold btn-sm">
               ✉️ {BUSINESS.email}
             </a>
           </div>

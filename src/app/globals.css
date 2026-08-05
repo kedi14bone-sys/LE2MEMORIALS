@@ -453,6 +453,23 @@ p {
   transform: translateY(-1px);
 }
 
+/* Gold Outline / Secondary Gold */
+.btn-outline-gold,
+.btn-secondary-gold {
+  background-color: transparent;
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.btn-outline-gold:hover,
+.btn-secondary-gold:hover {
+  background-color: var(--color-gold);
+  color: var(--color-obsidian);
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-1px);
+}
+
 /* Ghost */
 .btn-ghost {
   background-color: transparent;
